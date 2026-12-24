@@ -250,7 +250,7 @@ function seg(id,cb){document.querySelectorAll('#'+id+' button').forEach(b=>b.add
 seg('roles',b=>K=b.dataset.k);render();
 </script>
 <script>
-const ROLES=["All roles","AI","Automation","RPA","Intelligent Automation","Business Analyst"];
+const ROLES=["All roles","AI","Automation","RPA","Intelligent Automation"];
 let JOBS=[],fR="All roles",fC="All markets",shown=20;
 function esc(t){return String(t||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 function ago(d){const days=Math.floor((Date.now()-new Date(d))/864e5);return days<=0?"Today":days==1?"1 day ago":days+" days ago"}

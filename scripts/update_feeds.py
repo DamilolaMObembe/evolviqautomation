@@ -61,16 +61,43 @@ def role_of(title):
     return "Business Analyst"
 
 
-def relevant(title):
+SIGNAL = re.compile(
+    r"\bai\b|artificial intelligence|\bgenai\b|generative ai|\bllm|machine learning|agentic|ai agent|"
+    r"automation|automate|\brpa\b|robotic process|intelligent automation|hyperautomation|"
+    r"uipath|blue prism|automation anywhere|power automate|workflow automation|process mining", re.I)
+ANALYST = re.compile(
+    r"business (systems |process |technical |data )?analyst|business analysis|\bba\b|process analyst|"
+    r"automation analyst|rpa (business )?analyst|ai (business )?analyst|requirements analyst|"
+    r"process (improvement|excellence) analyst|intelligent automation (analyst|consultant|lead)", re.I)
+
+
+def relevant(title, desc=""):
     t = title.lower()
     if re.search(r"werkstudent|working student|\bintern\b|internship|praktik|trainee", t):
         return False
     if re.search(r"credit|cyber|security|accountant|engineer|entwickler|developer", t) and "business analyst" not in t:
         return False
-    return bool(re.search(
-        r"business (systems |process |data |technical )?analyst|business analysis|\bba\b|process analyst|"
-        r"automation analyst|rpa (business )?analyst|ai (business )?analyst|intelligent automation|"
-        r"requirements analyst|product analyst, ai", t))
+    if not ANALYST.search(t):
+        return False
+    # AI / automation / RPA signal in the title, or clearly in the job description
+    if SIGNAL.search(t):
+        return True
+    d = clean(desc)[:6000]
+    return len(SIGNAL.findall(d)) >= 2
+
+
+def role_from(title, desc=""):
+    r = role_of(title)
+    if r != "Business Analyst":
+        return r
+    d = clean(desc).lower()
+    if re.search(r"\brpa\b|robotic process|uipath|blue prism|automation anywhere", d):
+        return "RPA"
+    if re.search(r"intelligent automation", d):
+        return "Intelligent Automation"
+    if re.search(r"\bai\b|artificial intelligence|genai|machine learning|agentic|llm", d):
+        return "AI"
+    return "Automation"
 
 
 def iso(dt):
@@ -80,7 +107,7 @@ def iso(dt):
 def remotive():
     jobs = []
     seen = set()
-    for q in ["business analyst", "process analyst", "automation analyst"]:
+    for q in ["business analyst", "automation", "rpa", "process analyst"]:
         try:
             data = json.loads(get("https://remotive.com/api/remote-jobs?search=" + urllib.parse.quote(q)))
         except Exception as e:  # keep going if one source fails
@@ -89,7 +116,8 @@ def remotive():
         print("remotive", q, len(data.get("jobs", [])))
         for j in data.get("jobs", []):
             title = clean(j.get("title"))
-            if not relevant(title) or j.get("url") in seen:
+            desc = j.get("description") or ""
+            if not relevant(title, desc) or j.get("url") in seen:
                 continue
             seen.add(j.get("url"))
             try:
@@ -103,15 +131,15 @@ def remotive():
                 "country": "Remote",
                 "date": iso(dt),
                 "url": j.get("url"),
-                "role": role_of(title),
+                "role": role_from(title, desc),
                 "source": "Remotive",
             })
     return jobs
 
 
-def _job(title, company, location, country, dt, url, source):
+def _job(title, company, location, country, dt, url, source, desc=""):
     return {"title": title, "company": company, "location": location or country, "country": country,
-            "date": iso(dt), "url": url, "role": role_of(title), "source": source}
+            "date": iso(dt), "url": url, "role": role_from(title, desc), "source": source}
 
 
 def _ts(v):
@@ -125,7 +153,7 @@ def _ts(v):
 
 def jobicy():
     out = []
-    for tag in ["business analyst", "process analyst", "automation"]:
+    for tag in ["business analyst", "automation", "rpa", "ai"]:
         try:
             data = json.loads(get("https://jobicy.com/api/v2/remote-jobs?count=50&tag=" + urllib.parse.quote(tag)))
         except Exception as e:
@@ -134,15 +162,16 @@ def jobicy():
         print("jobicy", tag, len(raw))
         for j in raw:
             t = clean(j.get("jobTitle"))
-            if relevant(t):
+            d = (j.get("jobDescription") or "") + " " + (j.get("jobExcerpt") or "")
+            if relevant(t, d):
                 out.append(_job(t, clean(j.get("companyName")), clean(j.get("jobGeo")) or "Remote", "Remote",
-                                _ts(j.get("pubDate")), j.get("url"), "Jobicy"))
+                                _ts(j.get("pubDate")), j.get("url"), "Jobicy", d))
     return out
 
 
 def himalayas():
     out = []
-    for q in ["business analyst", "process analyst", "automation analyst"]:
+    for q in ["business analyst", "automation analyst", "rpa", "ai business analyst", "process analyst"]:
         try:
             data = json.loads(get("https://himalayas.app/jobs/api/search?q=" + urllib.parse.quote(q)))
         except Exception as e:
@@ -151,11 +180,12 @@ def himalayas():
         print("himalayas", q, len(raw))
         for j in raw:
             t = clean(j.get("title"))
-            if relevant(t):
+            d = (j.get("description") or "") + " " + (j.get("excerpt") or "")
+            if relevant(t, d):
                 loc = j.get("locationRestrictions") or []
                 loc = ", ".join(loc[:3]) if isinstance(loc, list) else clean(str(loc))
                 out.append(_job(t, clean(j.get("companyName")), loc or "Remote", "Remote",
-                                _ts(j.get("pubDate")), j.get("applicationLink") or j.get("guid"), "Himalayas"))
+                                _ts(j.get("pubDate")), j.get("applicationLink") or j.get("guid"), "Himalayas", d))
     return out
 
 
@@ -170,10 +200,11 @@ def arbeitnow():
         print("arbeitnow page", page, len(raw))
         for j in raw:
             t = clean(j.get("title"))
-            if relevant(t):
+            d = j.get("description") or ""
+            if relevant(t, d):
                 remote = j.get("remote")
                 out.append(_job(t, clean(j.get("company_name")), clean(j.get("location")),
-                                "Remote" if remote else "Europe", _ts(j.get("created_at")), j.get("url"), "Arbeitnow"))
+                                "Remote" if remote else "Europe", _ts(j.get("created_at")), j.get("url"), "Arbeitnow", d))
     return out
 
 
@@ -200,7 +231,8 @@ def adzuna():
                 continue
             for j in data.get("results", []):
                 title = clean(j.get("title"))
-                if not relevant(title):
+                desc = j.get("description") or ""
+                if not relevant(title, desc):
                     continue
                 try:
                     dt = datetime.fromisoformat(j["created"].replace("Z", "")).replace(tzinfo=timezone.utc)
@@ -213,7 +245,7 @@ def adzuna():
                     "country": name,
                     "date": iso(dt),
                     "url": j.get("redirect_url"),
-                    "role": role_of(title),
+                    "role": role_from(title, desc),
                     "source": "Adzuna",
                 })
     return jobs
