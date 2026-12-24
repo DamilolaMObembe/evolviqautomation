@@ -73,7 +73,7 @@ ANALYST = re.compile(
 
 def relevant(title, desc=""):
     t = title.lower()
-    if re.search(r"werkstudent|working student|\bintern\b|internship|praktik|trainee", t):
+    if re.search(r"werkstudent|working student|\bintern\b|internship|praktik|trainee|co-op|\bjunior\b", t):
         return False
     if re.search(r"credit|cyber|security|accountant|engineer|entwickler|developer", t) and "business analyst" not in t:
         return False
