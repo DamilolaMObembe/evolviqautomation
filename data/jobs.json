@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T17:11:15Z",
+ "updated": "2026-12-24T17:13:04Z",
  "jobs": [
   {
    "title": "HR Process Analyst",
@@ -30,16 +30,6 @@
    "url": "https://himalayas.app/companies/elevus/jobs/data-reporting-automation-analyst-payroll?utm_source=api",
    "role": "Automation",
    "source": "Himalayas"
-  },
-  {
-   "title": "Junior Business Data Analyst",
-   "company": "Cefetra Group BV",
-   "location": "Alkmaar, Noord-Holland, Netherlands",
-   "country": "Europe",
-   "date": "2026-12-21T18:31:54Z",
-   "url": "https://www.arbeitnow.nl/jobs/companies/cefetra-group-bv/junior-business-data-analyst-alkmaar-83932",
-   "role": "AI",
-   "source": "Arbeitnow"
   },
   {
    "title": "Salesforce Business Analyst",
@@ -119,16 +109,6 @@
    "date": "2026-12-10T19:31:39Z",
    "url": "https://himalayas.app/companies/valce-talent-solutions/jobs/business-analyst-with-rpa-experience?utm_source=api",
    "role": "RPA",
-   "source": "Himalayas"
-  },
-  {
-   "title": "Business Analyst (Co-op), DA&AI",
-   "company": "The Campbell's Company",
-   "location": "United States",
-   "country": "Remote",
-   "date": "2026-12-10T16:29:20Z",
-   "url": "https://himalayas.app/companies/the-campbell-s-company/jobs/business-analyst-co-op-da-ai-7532478390?utm_source=api",
-   "role": "AI",
    "source": "Himalayas"
   },
   {
