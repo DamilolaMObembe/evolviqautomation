@@ -242,8 +242,12 @@ const ML_GROUPS = {jobs:"207761182209082661", products:"207761200499393634", new
     [...f.querySelectorAll('input[name=interest]:checked')].forEach(c=>{if(ML_GROUPS[c.value])data.append('groups[]',ML_GROUPS[c.value])});
     data.append('ml-submit','1');data.append('anticsrf','true');
     msg.textContent="Joining…";
-    try{await fetch(ML_ACTION,{method:'POST',body:data,mode:'no-cors'});msg.textContent="You're in. Check your inbox to confirm.";f.reset()}
-    catch(err){msg.textContent="Something went wrong. Please try again."}
+    const btn=f.querySelector('button[type=submit]');btn.disabled=true;
+    try{const r=await fetch(ML_ACTION,{method:'POST',body:data});const j=await r.json().catch(()=>({}));
+      if(r.ok&&j.success){msg.textContent="You're in. Check your inbox and click the confirmation link.";f.reset()}
+      else{msg.textContent="We couldn't add you just now. Please check your email address and try again."}}
+    catch(err){msg.textContent="Connection problem. Please try again in a moment."}
+    btn.disabled=false;
   });
 })();
 </script>
