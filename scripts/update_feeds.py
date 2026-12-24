@@ -6,6 +6,7 @@ ADZUNA_APP_ID and ADZUNA_APP_KEY repository secrets; skipped if missing).
 News source: Google News RSS search (headline, publication, date, link only).
 """
 import html
+import time
 import json
 import os
 import re
@@ -62,9 +63,12 @@ def role_of(title):
 
 def relevant(title):
     t = title.lower()
-    if "analyst" not in t and "analysis" not in t:
+    if re.search(r"werkstudent|working student|\bintern\b|internship|praktik|credit|cyber|security|accountant|engineer|entwickler|developer", t) and "business analyst" not in t:
         return False
-    return bool(re.search(r"business|process|\bba\b|automation|rpa|\bai\b|systems", t))
+    return bool(re.search(
+        r"business (systems |process |data |technical )?analyst|business analysis|\bba\b|process analyst|"
+        r"automation analyst|rpa (business )?analyst|ai (business )?analyst|intelligent automation|"
+        r"requirements analyst|product analyst, ai", t))
 
 
 def iso(dt):
@@ -218,10 +222,16 @@ def news():
     for q in NEWS_QUERIES:
         url = "https://news.google.com/rss/search?" + urllib.parse.urlencode(
             {"q": q + " when:60d", "hl": "en-US", "gl": "US", "ceid": "US:en"})
-        try:
-            root = ET.fromstring(get(url))
-        except Exception as e:
-            print("news failed", q, e)
+        root = None
+        for attempt in range(3):
+            try:
+                root = ET.fromstring(get(url))
+                break
+            except Exception as e:
+                print("news retry", q, e)
+                time.sleep(8 * (attempt + 1))
+        time.sleep(3)
+        if root is None:
             continue
         for it in root.iter("item"):
             title = clean(it.findtext("title"))
@@ -241,13 +251,11 @@ def news():
                 continue
             items.append({"title": title, "source": source, "date": iso(dt), "url": it.findtext("link")})
     items.sort(key=lambda x: x["date"], reverse=True)
-    core = re.compile(r"analyst|business analysis|\brpa\b|process automation|robotic process|intelligent automation", re.I)
-    wide = re.compile(r"automation|agentic|ai agent|requirements|process", re.I)
-    primary = [i for i in items if core.search(i["title"])]
-    secondary = [i for i in items if i not in primary and wide.search(i["title"])]
-    print("news", len(items), "primary", len(primary), "secondary", len(secondary))
-    picked = primary + secondary[: max(0, 24 - len(primary))]
-    picked.sort(key=lambda x: x["date"], reverse=True)
+    core = re.compile(r"business analyst|business analysis|\brpa\b|robotic process automation|intelligent automation|"
+                      r"process automation|requirements|agentic process", re.I)
+    junk = re.compile(r"market size|forecast|stock|shares|revenue model|battery|manufacturers|\bcagr\b|research analyst", re.I)
+    picked = [i for i in items if core.search(i["title"]) and not junk.search(i["title"])]
+    print("news", len(items), "kept", len(picked))
     return picked[:40]
 
 
@@ -268,8 +276,15 @@ def main():
         jobs.append(j)
     cutoff = iso(NOW - timedelta(days=45))
     jobs = sorted([j for j in jobs if j["date"] >= cutoff], key=lambda x: x["date"], reverse=True)[:200]
-    write("jobs.json", {"updated": iso(NOW), "jobs": jobs})
-    write("news.json", {"updated": iso(NOW), "items": news()})
+    if jobs:
+        write("jobs.json", {"updated": iso(NOW), "jobs": jobs})
+    else:
+        print("no jobs collected; keeping previous list")
+    items = news()
+    if items:
+        write("news.json", {"updated": iso(NOW), "items": items})
+    else:
+        print("no news collected; keeping previous list")
     print(f"{len(jobs)} jobs written")
 
 
