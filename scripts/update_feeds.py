@@ -63,7 +63,9 @@ def role_of(title):
 
 def relevant(title):
     t = title.lower()
-    if re.search(r"werkstudent|working student|\bintern\b|internship|praktik|credit|cyber|security|accountant|engineer|entwickler|developer", t) and "business analyst" not in t:
+    if re.search(r"werkstudent|working student|\bintern\b|internship|praktik|trainee", t):
+        return False
+    if re.search(r"credit|cyber|security|accountant|engineer|entwickler|developer", t) and "business analyst" not in t:
         return False
     return bool(re.search(
         r"business (systems |process |data |technical )?analyst|business analysis|\bba\b|process analyst|"
