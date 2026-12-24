@@ -27,7 +27,7 @@
 
 <link rel="stylesheet" href="assets/site.css">
 <style>
-.links a.here{color:var(--gold-2)}
+.links a.here,.subnav a.here{color:var(--gold-2)}
 .jr-hero{min-height:auto;padding:170px 0 70px}
 .jr-hero h1{font-size:clamp(2.3rem,5vw,4rem)}
 .jr{background:#08142a;padding-top:70px}
@@ -47,6 +47,18 @@
 .mk a{flex:1 1 auto;min-width:96px;text-align:center;font-size:.8rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:11px 10px;border-radius:3px;border:1px solid rgba(212,168,75,.5);color:var(--gold-2)}
 .mk a:hover{background:rgba(212,168,75,.1);color:var(--white)}
 .jr-note{margin-top:30px;font-size:.84rem;color:var(--muted);max-width:80ch}
+.feed-sec{padding-bottom:40px}
+.feed{display:grid;gap:12px}
+.job{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;padding:20px 24px;border-radius:6px;border:1px solid rgba(212,168,75,.16);background:linear-gradient(90deg,rgba(110,22,48,.16),rgba(255,255,255,.01));transition:border-color .2s}
+.job:hover{border-color:rgba(212,168,75,.5)}
+.job h3{font-size:1.05rem;margin-bottom:6px}
+.job .meta{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.85rem;color:var(--muted)}
+.job .meta b{color:var(--ink);font-weight:500}
+.job .tagr{font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-2);border:1px solid rgba(212,168,75,.4);padding:2px 8px;border-radius:2px}
+.job a.apply{font-size:.76rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:12px 20px;border-radius:3px;background:linear-gradient(135deg,#F8E3A6,#D4A84B 50%,#B8862F);color:#1c1204;white-space:nowrap}
+.empty{color:var(--muted);padding:26px;border:1px dashed rgba(212,168,75,.3);border-radius:6px}
+.more-btn{margin-top:20px}
+@media(max-width:620px){.job{grid-template-columns:1fr}.job a.apply{text-align:center}}
 </style>
 </head>
 <body>
@@ -63,6 +75,7 @@
       <a href="index.html#gates">The method</a>
       <a href="index.html#report">Sample report</a>
       <a href="index.html#products">Products</a>
+      <a href="insights.html">Insights</a>
       <a href="job-radar.html" class="here">Job Radar</a>
       <a href="index.html#faq">FAQ</a>
     </nav>
@@ -70,7 +83,7 @@
     <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button></div>
   </div>
   <nav class="subnav" aria-label="Sections">
-    <a href="index.html#about">About</a><a href="index.html#services">Services</a><a href="index.html#gates">Method</a><a href="index.html#report">Report</a><a href="index.html#products">Products</a><a href="job-radar.html" class="here">Job Radar</a><a href="index.html#faq">FAQ</a>
+    <a href="index.html#about">About</a><a href="index.html#services">Services</a><a href="index.html#gates">Method</a><a href="index.html#report">Report</a><a href="index.html#products">Products</a><a href="insights.html">Insights</a><a href="job-radar.html" class="here">Job Radar</a><a href="index.html#faq">FAQ</a>
   </nav>
 </header>
 
@@ -80,13 +93,35 @@
     <div class="reveal" style="max-width:820px">
       <p class="kicker">EvolvIQ™ Job Radar</p>
       <h1>AI Business Analyst <em>Job Radar</em></h1>
-      <p class="lead">Live searches for AI and automation business analyst roles, in the markets where our analysts work. Pick a role, pick your market, then choose the job site you prefer.</p>
+      <p class="lead">The latest AI, automation and RPA business analyst roles, collected every day. Filter by role and market, then apply on the employer's own posting.</p>
     </div>
+  </div>
+</section>
+
+<section class="jr feed-sec" id="latest">
+  <div class="wrap">
+    <div class="sec-head reveal" style="margin-bottom:30px">
+      <p class="kicker">Latest roles</p>
+      <h2>Fresh roles, <span class="gold">updated daily.</span></h2>
+      <p class="lead" id="jobsUpdated"></p>
+    </div>
+    <div class="jr-controls reveal">
+      <div><p class="jr-label">Role</p><div class="seg" id="fRole"></div></div>
+      <div><p class="jr-label">Market</p><div class="seg" id="fCountry"></div></div>
+    </div>
+    <div class="feed" id="jobList"><p class="empty">Loading the latest roles…</p></div>
+    <button class="btn btn-ghost more-btn" id="moreJobs" hidden>Show more roles</button>
+    <p class="jr-note">Listings come from Remotive and Adzuna and link to the original posting. Roles are posted by the hiring companies. EvolvIQ™ does not recruit for, endorse or guarantee these positions.</p>
   </div>
 </section>
 
 <section class="jr">
   <div class="wrap">
+    <div class="sec-head reveal" style="margin-bottom:30px">
+      <p class="kicker">Search more job sites</p>
+      <h2>Your market, <span class="gold">your job site.</span></h2>
+      <p class="lead">Including Nigeria, Ghana, Kenya and the UAE. Pick a role, then choose the job site you prefer.</p>
+    </div>
     <div class="jr-controls reveal">
       <div>
         <p class="jr-label">Role</p>
@@ -125,7 +160,7 @@
     </div>
     <div>
       <h4>Explore</h4>
-      <ul><li><a href="index.html#about">About</a></li><li><a href="index.html#services">Services</a></li><li><a href="index.html#gates">The method</a></li><li><a href="index.html#report">Sample report</a></li><li><a href="index.html#products">Products</a></li><li><a href="job-radar.html">AI Business Analyst Job Radar</a></li><li><a href="index.html#faq">FAQ</a></li></ul>
+      <ul><li><a href="index.html#about">About</a></li><li><a href="index.html#services">Services</a></li><li><a href="index.html#gates">The method</a></li><li><a href="index.html#report">Sample report</a></li><li><a href="index.html#products">Products</a></li><li><a href="insights.html">Insights</a></li><li><a href="job-radar.html">AI Business Analyst Job Radar</a></li><li><a href="index.html#faq">FAQ</a></li></ul>
     </div>
     <div>
       <h4>Follow EvolvIQ</h4>
@@ -213,6 +248,23 @@ function render(){
 }
 function seg(id,cb){document.querySelectorAll('#'+id+' button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#'+id+' button').forEach(x=>x.classList.remove('on'));b.classList.add('on');cb(b);render()}))}
 seg('roles',b=>K=b.dataset.k);render();
+</script>
+<script>
+const ROLES=["All roles","AI","Automation","RPA","Intelligent Automation","Business Analyst"];
+let JOBS=[],fR="All roles",fC="All markets",shown=20;
+function esc(t){return String(t||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function ago(d){const days=Math.floor((Date.now()-new Date(d))/864e5);return days<=0?"Today":days==1?"1 day ago":days+" days ago"}
+function chips(id,list,cur,set){const el=document.getElementById(id);el.innerHTML="";list.forEach(v=>{const b=document.createElement('button');b.textContent=v;if(v===cur)b.classList.add('on');b.onclick=()=>{set(v);shown=20;drawJobs()};el.appendChild(b)})}
+function drawJobs(){
+  const countries=["All markets",...[...new Set(JOBS.map(j=>j.country))].sort((a,b)=>a==="Remote"?-1:b==="Remote"?1:a.localeCompare(b))];
+  chips('fRole',ROLES,fR,v=>fR=v);chips('fCountry',countries,fC,v=>fC=v);
+  const list=JOBS.filter(j=>(fR==="All roles"||j.role===fR)&&(fC==="All markets"||j.country===fC));
+  const el=document.getElementById('jobList');
+  if(!list.length){el.innerHTML='<p class="empty">No roles match this filter today. New listings are collected every morning, or try another market below.</p>';document.getElementById('moreJobs').hidden=true;return}
+  el.innerHTML=list.slice(0,shown).map(j=>'<article class="job"><div><h3>'+esc(j.title)+'</h3><div class="meta"><span class="tagr">'+esc(j.role)+'</span><b>'+esc(j.company)+'</b><span>'+esc(j.location)+'</span><span>'+ago(j.date)+'</span><span>via '+esc(j.source)+'</span></div></div><a class="apply" target="_blank" rel="noopener nofollow" href="'+esc(j.url)+'">Apply</a></article>').join("");
+  const mb=document.getElementById('moreJobs');mb.hidden=list.length<=shown;mb.onclick=()=>{shown+=20;drawJobs()};
+}
+fetch('data/jobs.json',{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject()).then(d=>{JOBS=d.jobs||[];document.getElementById('jobsUpdated').textContent="Updated "+new Date(d.updated).toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'})+" · "+JOBS.length+" roles";drawJobs()}).catch(()=>{document.getElementById('jobList').innerHTML='<p class="empty">The first listings are being collected. Check back shortly, or search the job sites below.</p>'});
 </script>
 </body>
 </html>

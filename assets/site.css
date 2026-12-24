@@ -317,3 +317,5 @@ section+section::before{content:"";position:absolute;top:0;left:50%;width:min(11
   section[id]{scroll-margin-top:110px}
 }
 @media(max-width:480px){.subnav{justify-content:flex-start;gap:18px;font-size:.8rem}}
+
+.more-btn{background:transparent;font-family:inherit;cursor:pointer}
