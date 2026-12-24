@@ -28,9 +28,11 @@ ROLE_PHRASES = [
 ]
 NEWS_QUERIES = [
     '"AI business analyst"',
-    '"business analyst" AI automation',
+    '"business analyst" AI',
+    '"business analysts" automation',
     '"RPA business analyst" OR "automation business analyst"',
-    '"business analysts" "AI agents"',
+    '"business analysis" AI',
+    '"intelligent automation" OR "process automation" analyst',
 ]
 
 
@@ -78,6 +80,7 @@ def remotive():
         except Exception as e:  # keep going if one source fails
             print("remotive failed", q, e)
             continue
+        print("remotive", q, len(data.get("jobs", [])))
         for j in data.get("jobs", []):
             title = clean(j.get("title"))
             if not relevant(title) or j.get("url") in seen:
@@ -98,6 +101,74 @@ def remotive():
                 "source": "Remotive",
             })
     return jobs
+
+
+def _job(title, company, location, country, dt, url, source):
+    return {"title": title, "company": company, "location": location or country, "country": country,
+            "date": iso(dt), "url": url, "role": role_of(title), "source": source}
+
+
+def _ts(v):
+    try:
+        if isinstance(v, (int, float)):
+            return datetime.fromtimestamp(v if v < 1e12 else v / 1000, tz=timezone.utc)
+        return datetime.fromisoformat(str(v).replace("Z", "").replace(" ", "T")[:19]).replace(tzinfo=timezone.utc)
+    except Exception:
+        return NOW
+
+
+def jobicy():
+    out = []
+    for tag in ["business analyst", "process analyst", "automation"]:
+        try:
+            data = json.loads(get("https://jobicy.com/api/v2/remote-jobs?count=50&tag=" + urllib.parse.quote(tag)))
+        except Exception as e:
+            print("jobicy failed", tag, e); continue
+        raw = data.get("jobs", [])
+        print("jobicy", tag, len(raw))
+        for j in raw:
+            t = clean(j.get("jobTitle"))
+            if relevant(t):
+                out.append(_job(t, clean(j.get("companyName")), clean(j.get("jobGeo")) or "Remote", "Remote",
+                                _ts(j.get("pubDate")), j.get("url"), "Jobicy"))
+    return out
+
+
+def himalayas():
+    out = []
+    for q in ["business analyst", "process analyst", "automation analyst"]:
+        try:
+            data = json.loads(get("https://himalayas.app/jobs/api/search?q=" + urllib.parse.quote(q)))
+        except Exception as e:
+            print("himalayas failed", q, e); continue
+        raw = data.get("jobs", [])
+        print("himalayas", q, len(raw))
+        for j in raw:
+            t = clean(j.get("title"))
+            if relevant(t):
+                loc = j.get("locationRestrictions") or []
+                loc = ", ".join(loc[:3]) if isinstance(loc, list) else clean(str(loc))
+                out.append(_job(t, clean(j.get("companyName")), loc or "Remote", "Remote",
+                                _ts(j.get("pubDate")), j.get("applicationLink") or j.get("guid"), "Himalayas"))
+    return out
+
+
+def arbeitnow():
+    out = []
+    for page in range(1, 6):
+        try:
+            data = json.loads(get("https://www.arbeitnow.com/api/job-board-api?page=%d" % page))
+        except Exception as e:
+            print("arbeitnow failed", page, e); break
+        raw = data.get("data", [])
+        print("arbeitnow page", page, len(raw))
+        for j in raw:
+            t = clean(j.get("title"))
+            if relevant(t):
+                remote = j.get("remote")
+                out.append(_job(t, clean(j.get("company_name")), clean(j.get("location")),
+                                "Remote" if remote else "Europe", _ts(j.get("created_at")), j.get("url"), "Arbeitnow"))
+    return out
 
 
 ADZUNA_COUNTRIES = {"us": "United States", "gb": "United Kingdom", "ca": "Canada", "za": "South Africa"}
@@ -170,7 +241,14 @@ def news():
                 continue
             items.append({"title": title, "source": source, "date": iso(dt), "url": it.findtext("link")})
     items.sort(key=lambda x: x["date"], reverse=True)
-    return items[:40]
+    core = re.compile(r"analyst|business analysis|\brpa\b|process automation|robotic process|intelligent automation", re.I)
+    wide = re.compile(r"automation|agentic|ai agent|requirements|process", re.I)
+    primary = [i for i in items if core.search(i["title"])]
+    secondary = [i for i in items if i not in primary and wide.search(i["title"])]
+    print("news", len(items), "primary", len(primary), "secondary", len(secondary))
+    picked = primary + secondary[: max(0, 24 - len(primary))]
+    picked.sort(key=lambda x: x["date"], reverse=True)
+    return picked[:40]
 
 
 def write(name, payload):
@@ -182,7 +260,7 @@ def write(name, payload):
 
 def main():
     jobs, seen = [], set()
-    for j in remotive() + adzuna():
+    for j in remotive() + jobicy() + himalayas() + arbeitnow() + adzuna():
         key = (j["title"].lower(), j["company"].lower(), j["country"])
         if not j.get("url") or key in seen:
             continue
