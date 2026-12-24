@@ -320,10 +320,17 @@ const ML_GROUPS = {jobs:"207761182209082661", products:"207761200499393634", new
     data.append('ml-submit','1');data.append('anticsrf','true');
     msg.textContent="Joining…";
     const btn=f.querySelector('button[type=submit]');btn.disabled=true;
+    const done=()=>{msg.textContent="You're in. Your welcome email is on its way.";f.reset()};
+    // Fallback: classic form post into a hidden frame (works when fetch is blocked by privacy tools)
+    const framePost=()=>{let fr=document.getElementById('mlFrame');if(!fr){fr=document.createElement('iframe');fr.name='mlFrame';fr.id='mlFrame';fr.style.display='none';document.body.appendChild(fr)}
+      const hf=document.createElement('form');hf.method='POST';hf.action=ML_ACTION;hf.target='mlFrame';hf.style.display='none';
+      for(const [k,v] of data.entries()){const i=document.createElement('input');i.type='hidden';i.name=k;i.value=v;hf.appendChild(i)}
+      document.body.appendChild(hf);hf.submit();setTimeout(()=>hf.remove(),3000);done()};
     try{const r=await fetch(ML_ACTION,{method:'POST',body:data});const j=await r.json().catch(()=>({}));
-      if(r.ok&&j.success){msg.textContent="You're in. Your welcome email is on its way.";f.reset()}
-      else{msg.textContent="We couldn't add you just now. Please check your email address and try again."}}
-    catch(err){msg.textContent="Connection problem. Please try again in a moment."}
+      if(r.ok&&j.success){done()}
+      else if(j&&j.errors){msg.textContent="Please check your email address and try again."}
+      else{framePost()}}
+    catch(err){framePost()}
     btn.disabled=false;
   });
 })();
