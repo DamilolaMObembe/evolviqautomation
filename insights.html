@@ -148,6 +148,7 @@
       <input id="bName" name="fields[name]" type="text" autocomplete="given-name" placeholder="Your first name">
       <label for="bEmail">Email</label>
       <input id="bEmail" name="fields[email]" type="email" autocomplete="email" placeholder="you@example.com" required>
+      <input type="text" name="website" id="bHp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
       <fieldset>
         <legend>Send me</legend>
         <label class="chk"><input type="checkbox" name="interest" value="jobs" checked> Job alerts</label>
@@ -224,8 +225,8 @@ fetch('data/news.json',{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject(
 </script>
 <script>
 /* ===== MailerLite: paste the form's action URL and group IDs here once set up ===== */
-const ML_ACTION = "";            // e.g. https://assets.mailerlite.com/jsonp/ACCOUNT_ID/forms/FORM_ID/subscribe
-const ML_GROUPS = {jobs:"", products:"", news:""};
+const ML_ACTION = "https://assets.mailerlite.com/jsonp/2886296/forms/207761246121886754/subscribe";
+const ML_GROUPS = {jobs:"207761182209082661", products:"207761200499393634", news:"207761204390659860"};
 (function(){
   const f=document.getElementById('briefForm'); if(!f) return;
   const msg=document.getElementById('briefMsg');
@@ -233,6 +234,7 @@ const ML_GROUPS = {jobs:"", products:"", news:""};
     e.preventDefault();
     const email=f.querySelector('#bEmail').value.trim();
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){msg.textContent="Please enter a valid email address.";return}
+    if(document.getElementById('bHp').value){msg.textContent="You're in. Check your inbox to confirm.";return}
     if(!ML_ACTION){msg.textContent="Sign-ups open very soon. Thank you for your interest.";return}
     const data=new FormData();
     data.append('fields[email]',email);
