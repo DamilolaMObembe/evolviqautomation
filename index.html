@@ -463,7 +463,7 @@ const ML_GROUPS = {jobs:"207761182209082661", products:"207761200499393634", new
     msg.textContent="Joining…";
     const btn=f.querySelector('button[type=submit]');btn.disabled=true;
     try{const r=await fetch(ML_ACTION,{method:'POST',body:data});const j=await r.json().catch(()=>({}));
-      if(r.ok&&j.success){msg.textContent="You're in. Check your inbox and click the confirmation link.";f.reset()}
+      if(r.ok&&j.success){msg.textContent="You're in. Your welcome email is on its way.";f.reset()}
       else{msg.textContent="We couldn't add you just now. Please check your email address and try again."}}
     catch(err){msg.textContent="Connection problem. Please try again in a moment."}
     btn.disabled=false;
