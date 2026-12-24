@@ -1,26 +1,6 @@
 {
- "updated": "2026-12-24T17:05:47Z",
+ "updated": "2026-12-24T17:11:15Z",
  "jobs": [
-  {
-   "title": "(Senior) Technical Business Analyst Banking & Finance",
-   "company": "Oepfelbaum IT Management AG",
-   "location": "Zürich, Zürich, Schweiz",
-   "country": "Europe",
-   "date": "2026-12-23T15:31:34Z",
-   "url": "https://www.arbeitnow.ch/jobs/companies/oepfelbaum-it-management-ag/senior-technical-business-analyst-banking-finance-zurich-36558",
-   "role": "Business Analyst",
-   "source": "Arbeitnow"
-  },
-  {
-   "title": "Senior Business Analyst",
-   "company": "Coopers Group AG",
-   "location": "Bern",
-   "country": "Europe",
-   "date": "2026-12-23T15:30:57Z",
-   "url": "https://www.arbeitnow.ch/jobs/companies/coopers-group-ag/senior-business-analyst-bern-232142",
-   "role": "Business Analyst",
-   "source": "Arbeitnow"
-  },
   {
    "title": "HR Process Analyst",
    "company": "Zillow",
@@ -28,48 +8,8 @@
    "country": "Remote",
    "date": "2026-12-23T10:59:12Z",
    "url": "https://himalayas.app/companies/zillow/jobs/hr-process-analyst?utm_source=api",
-   "role": "Business Analyst",
+   "role": "AI",
    "source": "Himalayas"
-  },
-  {
-   "title": "Business Analyst Processes and Data",
-   "company": "SwissPeak Partners GmbH",
-   "location": "Zurich, Zürich, Switzerland",
-   "country": "Europe",
-   "date": "2026-12-23T06:31:34Z",
-   "url": "https://www.arbeitnow.ch/jobs/companies/swisspeak-partners-gmbh/business-analyst-processes-and-data-zurich-354598",
-   "role": "Business Analyst",
-   "source": "Arbeitnow"
-  },
-  {
-   "title": "Business Analyst (Public Sector)",
-   "company": "SwissPeak Partners GmbH",
-   "location": "Bern, Berne, Switzerland",
-   "country": "Europe",
-   "date": "2026-12-23T06:31:34Z",
-   "url": "https://www.arbeitnow.ch/jobs/companies/swisspeak-partners-gmbh/business-analyst-public-sector-bern-51583",
-   "role": "Business Analyst",
-   "source": "Arbeitnow"
-  },
-  {
-   "title": "Business Analyst, Client Data and Onboarding",
-   "company": "SwissPeak Partners GmbH",
-   "location": "Genève, Genève, Switzerland",
-   "country": "Europe",
-   "date": "2026-12-23T06:31:34Z",
-   "url": "https://www.arbeitnow.ch/jobs/companies/swisspeak-partners-gmbh/business-analyst-client-data-and-onboarding-geneve-243777",
-   "role": "Business Analyst",
-   "source": "Arbeitnow"
-  },
-  {
-   "title": "Senior Business Analyst",
-   "company": "Callista Group AG",
-   "location": "Bern, Berne, Switzerland",
-   "country": "Europe",
-   "date": "2026-12-23T03:31:50Z",
-   "url": "https://www.arbeitnow.ch/jobs/companies/callista-group-ag/senior-business-analyst-bern-288302",
-   "role": "Business Analyst",
-   "source": "Arbeitnow"
   },
   {
    "title": "Finance AI & Automation Analyst",
@@ -80,16 +20,6 @@
    "url": "https://www.arbeitnow.nl/jobs/companies/experiencegift/finance-ai-automation-analyst-amsterdam-274254",
    "role": "Automation",
    "source": "Arbeitnow"
-  },
-  {
-   "title": "Sales Business Analyst",
-   "company": "Cision",
-   "location": "Bulgaria, Hungary",
-   "country": "Remote",
-   "date": "2026-12-22T07:25:36Z",
-   "url": "https://jobicy.com/jobs/170396-sales-business-analyst-2",
-   "role": "Business Analyst",
-   "source": "Jobicy"
   },
   {
    "title": "Data, Reporting & Automation Analyst (Payroll)",
@@ -108,17 +38,7 @@
    "country": "Europe",
    "date": "2026-12-21T18:31:54Z",
    "url": "https://www.arbeitnow.nl/jobs/companies/cefetra-group-bv/junior-business-data-analyst-alkmaar-83932",
-   "role": "Business Analyst",
-   "source": "Arbeitnow"
-  },
-  {
-   "title": "Senior IT Project Manager / IT Business Analyst",
-   "company": "Coopers Group AG",
-   "location": "Zürich",
-   "country": "Europe",
-   "date": "2026-12-21T09:32:02Z",
-   "url": "https://www.arbeitnow.ch/jobs/companies/coopers-group-ag/senior-it-project-manager-it-business-analyst-zurich-302337",
-   "role": "Business Analyst",
+   "role": "AI",
    "source": "Arbeitnow"
   },
   {
@@ -128,37 +48,17 @@
    "country": "Remote",
    "date": "2026-12-20T21:34:47Z",
    "url": "https://himalayas.app/companies/icf/jobs/salesforce-business-analyst?utm_source=api",
-   "role": "Business Analyst",
+   "role": "AI",
    "source": "Himalayas"
   },
   {
-   "title": "Program Analyst/Business Analyst",
-   "company": "Artemis ARC",
-   "location": "United States",
+   "title": "Sr. Business Analyst, AI & Data",
+   "company": "phData",
+   "location": "Anguilla, Antigua and Barbuda, Argentina",
    "country": "Remote",
-   "date": "2026-12-20T21:27:12Z",
-   "url": "https://himalayas.app/companies/artemis-arc/jobs/program-analyst-business-analyst?utm_source=api",
-   "role": "Business Analyst",
-   "source": "Himalayas"
-  },
-  {
-   "title": "​Process Analyst Revenue Cycle Management​",
-   "company": "Meduit",
-   "location": "United States",
-   "country": "Remote",
-   "date": "2026-12-20T06:37:23Z",
-   "url": "https://himalayas.app/companies/meduit/jobs/process-analyst-revenue-cycle-management?utm_source=api",
-   "role": "Business Analyst",
-   "source": "Himalayas"
-  },
-  {
-   "title": "Senior Business Analyst",
-   "company": "People Profilers",
-   "location": "Thailand",
-   "country": "Remote",
-   "date": "2026-12-19T19:32:27Z",
-   "url": "https://himalayas.app/companies/people-profilers/jobs/senior-business-analyst?utm_source=api",
-   "role": "Business Analyst",
+   "date": "2026-12-18T02:53:03Z",
+   "url": "https://himalayas.app/companies/phdata/jobs/sr-business-analyst-ai-data?utm_source=api",
+   "role": "AI",
    "source": "Himalayas"
   },
   {
@@ -188,7 +88,7 @@
    "country": "Remote",
    "date": "2026-12-12T22:21:34Z",
    "url": "https://himalayas.app/companies/nomad-foods/jobs/otc-process-analyst?utm_source=api",
-   "role": "Business Analyst",
+   "role": "AI",
    "source": "Himalayas"
   },
   {
@@ -202,93 +102,33 @@
    "source": "Himalayas"
   },
   {
-   "title": "Business Process Analyst, ESDA",
-   "company": "Freedom Mortgage",
-   "location": "United States",
+   "title": "Coach - Business Impact with AI (AI4) – Business Analyst Level 4",
+   "company": "Corndel",
+   "location": "United Kingdom",
    "country": "Remote",
-   "date": "2026-12-12T07:24:22Z",
-   "url": "https://himalayas.app/companies/freedom-mortgage/jobs/business-process-analyst-esda?utm_source=api",
-   "role": "Business Analyst",
+   "date": "2026-12-11T20:59:51Z",
+   "url": "https://himalayas.app/companies/corndel/jobs/coach-business-impact-with-ai-ai4-business-analyst-level-4?utm_source=api",
+   "role": "AI",
    "source": "Himalayas"
   },
   {
-   "title": "Business Analyst",
-   "company": "Computrition, Inc.",
-   "location": "Canada",
-   "country": "Remote",
-   "date": "2026-12-11T19:30:53Z",
-   "url": "https://himalayas.app/companies/computrition-inc/jobs/business-analyst?utm_source=api",
-   "role": "Business Analyst",
-   "source": "Himalayas"
-  },
-  {
-   "title": "FlexPLM Business Process Analyst",
-   "company": "ArcherGrey",
-   "location": "United States",
-   "country": "Remote",
-   "date": "2026-12-11T13:37:23Z",
-   "url": "https://himalayas.app/companies/archergrey/jobs/flexplm-business-process-analyst?utm_source=api",
-   "role": "Business Analyst",
-   "source": "Himalayas"
-  },
-  {
-   "title": "Senior Business Analyst - Product Master Data Processes",
-   "company": "Stanley Black & Decker",
-   "location": "Canada",
-   "country": "Remote",
-   "date": "2026-12-11T04:47:02Z",
-   "url": "https://himalayas.app/companies/stanley-black-decker/jobs/senior-business-analyst-product-master-data-processes-8996761183?utm_source=api",
-   "role": "Business Analyst",
-   "source": "Himalayas"
-  },
-  {
-   "title": "Healthcare Business Analyst",
-   "company": "Triunity Software Inc.",
-   "location": "United States",
-   "country": "Remote",
-   "date": "2026-12-10T19:32:47Z",
-   "url": "https://himalayas.app/companies/triunity-software-inc/jobs/healthcare-business-analyst?utm_source=api",
-   "role": "Business Analyst",
-   "source": "Himalayas"
-  },
-  {
-   "title": "Sr Business Analyst",
+   "title": "Business Analyst with RPA Experience",
    "company": "Valce Talent Solutions",
    "location": "Mexico",
    "country": "Remote",
-   "date": "2026-12-10T19:31:38Z",
-   "url": "https://himalayas.app/companies/valce-talent-solutions/jobs/sr-business-analyst?utm_source=api",
-   "role": "Business Analyst",
+   "date": "2026-12-10T19:31:39Z",
+   "url": "https://himalayas.app/companies/valce-talent-solutions/jobs/business-analyst-with-rpa-experience?utm_source=api",
+   "role": "RPA",
    "source": "Himalayas"
   },
   {
-   "title": "Sr. Technical Business Analyst",
-   "company": "Rapinno Tech",
+   "title": "Business Analyst (Co-op), DA&AI",
+   "company": "The Campbell's Company",
    "location": "United States",
    "country": "Remote",
-   "date": "2026-12-08T19:31:06Z",
-   "url": "https://himalayas.app/companies/rapinno-tech/jobs/sr-technical-business-analyst-2932734568?utm_source=api",
-   "role": "Business Analyst",
-   "source": "Himalayas"
-  },
-  {
-   "title": "Senior Meldewesenspezialist:in / IT Business Analyst (w/m/d)",
-   "company": "BBHT",
-   "location": "Germany",
-   "country": "Remote",
-   "date": "2026-12-08T17:05:38Z",
-   "url": "https://himalayas.app/companies/bbht/jobs/senior-meldewesenspezialist-in-it-business-analyst-w-m-d?utm_source=api",
-   "role": "Business Analyst",
-   "source": "Himalayas"
-  },
-  {
-   "title": "Business Analyst",
-   "company": "People Profilers Vietnam",
-   "location": "Vietnam",
-   "country": "Remote",
-   "date": "2026-12-07T19:30:39Z",
-   "url": "https://himalayas.app/companies/people-profilers-vietnam/jobs/business-analyst?utm_source=api",
-   "role": "Business Analyst",
+   "date": "2026-12-10T16:29:20Z",
+   "url": "https://himalayas.app/companies/the-campbell-s-company/jobs/business-analyst-co-op-da-ai-7532478390?utm_source=api",
+   "role": "AI",
    "source": "Himalayas"
   },
   {
@@ -298,17 +138,17 @@
    "country": "Remote",
    "date": "2026-12-07T09:12:12Z",
    "url": "https://himalayas.app/companies/panasonic/jobs/senior-business-system-process-analyst?utm_source=api",
-   "role": "Business Analyst",
+   "role": "AI",
    "source": "Himalayas"
   },
   {
-   "title": "Analyste d'affaires technique / Technical Business Analyst (REMOTE Full-time or",
-   "company": "DTC Canada",
-   "location": "Canada",
+   "title": "AI Analyst IV",
+   "company": "CareSource",
+   "location": "United States",
    "country": "Remote",
-   "date": "2026-12-01T16:59:15Z",
-   "url": "https://himalayas.app/companies/dtc-canada/jobs/analyste-d-affaires-technique-technical-business-analyst-remote-full-time-or?utm_source=api",
-   "role": "Business Analyst",
+   "date": "2026-12-05T12:27:18Z",
+   "url": "https://himalayas.app/companies/caresource/jobs/ai-analyst-iv?utm_source=api",
+   "role": "AI",
    "source": "Himalayas"
   },
   {
@@ -332,23 +172,13 @@
    "source": "Himalayas"
   },
   {
-   "title": "Remote - Senior Process Analyst",
-   "company": "Jobs for Humanity",
-   "location": "Lebanon",
+   "title": "Sr Business Analyst with AI",
+   "company": "Sequoia Connect",
+   "location": "Mexico",
    "country": "Remote",
-   "date": "2026-11-30T17:10:47Z",
-   "url": "https://himalayas.app/companies/jobsforlebanon/jobs/remote-senior-process-analyst?utm_source=api",
-   "role": "Business Analyst",
-   "source": "Himalayas"
-  },
-  {
-   "title": "IT Quality-Analyst Tester/ IT Business Analyst (Training & Placement)",
-   "company": "IT Excel",
-   "location": "United States",
-   "country": "Remote",
-   "date": "2026-11-30T17:10:27Z",
-   "url": "https://himalayas.app/companies/it-excel/jobs/it-quality-analyst-tester-it-business-analyst-training-placement?utm_source=api",
-   "role": "Business Analyst",
+   "date": "2026-11-30T17:09:28Z",
+   "url": "https://himalayas.app/companies/sequoia-connect/jobs/sr-business-analyst-with-ai?utm_source=api",
+   "role": "AI",
    "source": "Himalayas"
   },
   {
@@ -372,13 +202,33 @@
    "source": "Himalayas"
   },
   {
+   "title": "AI Transformation Lead (Senior Product Owner / Business Analyst)",
+   "company": "DataCose",
+   "location": "Remote",
+   "country": "Remote",
+   "date": "2026-11-26T00:24:32Z",
+   "url": "https://himalayas.app/companies/datacose/jobs/ai-transformation-lead-senior-product-owner-business-analyst?utm_source=api",
+   "role": "AI",
+   "source": "Himalayas"
+  },
+  {
    "title": "Business Process Analyst",
    "company": "SFORS",
    "location": "United Arab Emirates",
    "country": "Remote",
    "date": "2026-11-24T12:14:38Z",
    "url": "https://himalayas.app/companies/sfors/jobs/business-process-analyst?utm_source=api",
-   "role": "Business Analyst",
+   "role": "Automation",
+   "source": "Himalayas"
+  },
+  {
+   "title": "Business Analyst (Data & AI)",
+   "company": "Parvana",
+   "location": "South Africa",
+   "country": "Remote",
+   "date": "2026-11-19T18:13:33Z",
+   "url": "https://himalayas.app/companies/parvana/jobs/business-analyst-data-ai?utm_source=api",
+   "role": "AI",
    "source": "Himalayas"
   },
   {
@@ -392,6 +242,26 @@
    "source": "Himalayas"
   },
   {
+   "title": "Business Analyst - AI",
+   "company": "Maintain Technology Consulting",
+   "location": "Philippines",
+   "country": "Remote",
+   "date": "2026-11-19T16:59:50Z",
+   "url": "https://himalayas.app/companies/maintain-technology-consulting/jobs/business-analyst-ai?utm_source=api",
+   "role": "AI",
+   "source": "Himalayas"
+  },
+  {
+   "title": "AI Business Analyst",
+   "company": "Coretek Services",
+   "location": "United States",
+   "country": "Remote",
+   "date": "2026-11-19T16:50:58Z",
+   "url": "https://himalayas.app/companies/coretek-services/jobs/ai-business-analyst?utm_source=api",
+   "role": "AI",
+   "source": "Himalayas"
+  },
+  {
    "title": "Senior Robotic Process Automation Analyst - Remote",
    "company": "VG & Partners",
    "location": "United States",
@@ -399,16 +269,6 @@
    "date": "2026-11-19T16:49:33Z",
    "url": "https://himalayas.app/companies/vg-partners/jobs/senior-robotic-process-automation-analyst-remote?utm_source=api",
    "role": "RPA",
-   "source": "Himalayas"
-  },
-  {
-   "title": "SAP Business Analyst",
-   "company": "Initium Software",
-   "location": "Spain",
-   "country": "Remote",
-   "date": "2026-11-19T16:45:21Z",
-   "url": "https://himalayas.app/companies/initium-software/jobs/sap-business-analyst?utm_source=api",
-   "role": "Business Analyst",
    "source": "Himalayas"
   }
  ]
