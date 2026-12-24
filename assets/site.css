@@ -354,3 +354,13 @@ section+section::before{content:"";position:absolute;top:0;left:50%;width:min(11
 .brief-form input[type=text],.brief-form input[type=email]{background:rgba(30,6,15,.65);border-color:rgba(242,207,122,.35)}
 .brief-form input::placeholder{color:#b98a99}
 .brief-fine{color:#d6b2bd}
+
+/* Join the Brief nav button */
+.nav .brief-btn{padding:10px 18px;font-size:.74rem;white-space:nowrap}
+.subnav .sub-brief{color:var(--gold-2);font-weight:600}
+@media(max-width:1280px){.links{gap:18px}}
+@media(max-width:1180px) and (min-width:1061px){.links a[href*="#gates"]{display:none}}
+@media(max-width:620px){.nav .brief-btn{display:none}}
+
+@media(max-width:1500px){.brand small{display:none}}
+@media(max-width:1300px) and (min-width:1061px){.links{gap:16px;font-size:.84rem}}
