@@ -1,0 +1,734 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EvolvIQ™ | Training Business Analysts for AI and Automation Projects</title>
+<meta name="description" content="EvolvIQ™ trains business analysts going into AI and automation projects. Qualify a business process for automation before you select the technology with the EvolvIQ™ Process Automation Qualification Workbook.">
+<link rel="canonical" href="https://evolviqautomation.com/">
+<meta name="theme-color" content="#0D1B2A">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="EvolvIQ™">
+<meta property="og:title" content="EvolvIQ™ Process Automation Qualification Workbook">
+<meta property="og:description" content="Qualify the process before you select the technology. Eight gates, a rule-based verdict and a four-page report for leadership.">
+<meta property="og:image" content="https://evolviqautomation.com/assets/og-image.jpg">
+<meta property="og:url" content="https://evolviqautomation.com/">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Lora:ital,wght@1,500&display=swap" rel="stylesheet">
+
+<!-- ANALYTICS: paste the Meta Pixel code here once it is created in Events Manager -->
+<!-- ANALYTICS: paste the Google Analytics (GA4) tag here -->
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "name": "EvolvIQ",
+      "slogan": "Automation Made Human",
+      "url": "https://evolviqautomation.com/",
+      "logo": "https://evolviqautomation.com/assets/logo.png",
+      "founder": {"@type": "Person", "name": "Damilola M. Obembe", "jobTitle": "Process Automation Architect", "url": "https://www.linkedin.com/in/damilola-m-obembe/"},
+      "sameAs": ["https://www.linkedin.com/company/evolviqautomation", "https://www.instagram.com/evolviqautomation", "https://www.tiktok.com/@evolviqautomation"]
+    },
+    {
+      "@type": "Product",
+      "name": "EvolvIQ™ Process Automation Qualification Workbook",
+      "description": "An Excel workbook (no macros) for business analysts to qualify a business process for automation across eight gates, record evidence with owner attestation, score effort and value, and print a four-page report for leadership.",
+      "brand": {"@type": "Brand", "name": "EvolvIQ"},
+      "image": "https://evolviqautomation.com/assets/report-cover.jpg",
+      "offers": {"@type": "Offer", "price": "79.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://evolviqautomation.gumroad.com/l/qualification-workbook"}
+    }
+  ]
+}
+</script>
+
+<style>
+:root{
+  --navy:#0D1B2A; --navy-2:#071223; --navy-3:#13294a;
+  --wine:#6E1630; --wine-2:#4A0E20; --wine-glow:#8F1D3F;
+  --gold:#D4A84B; --gold-2:#F2CF7A;
+  --blue:#1E90FF; --blue-2:#4DA8FF; --sky:#59C7FF;
+  --white:#FFFFFF; --ink:#E9EEF6; --muted:#A9B6C8; --line:rgba(255,255,255,.10);
+  --radius:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+section[id]{scroll-margin-top:80px}
+body{font-family:Poppins,system-ui,sans-serif;background:var(--navy-2);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1180px,100% - 32px);margin-inline:auto}
+.kicker{font-size:.78rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.kicker.blue{color:var(--blue-2)}
+h1,h2,h3{font-weight:700;line-height:1.15;color:var(--white)}
+h2{font-size:clamp(1.9rem,3.6vw,2.9rem);letter-spacing:-.01em}
+h3{font-size:1.15rem}
+.gold{color:var(--gold-2)}
+.lead{font-size:1.08rem;color:var(--muted);max-width:62ch}
+section{position:relative;padding:110px 0}
+.sec-head{margin-bottom:54px;display:grid;gap:14px}
+.tm{font-size:.62em;vertical-align:super;font-weight:500}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:999px;font-weight:600;font-size:.98rem;transition:transform .2s,box-shadow .2s,background .2s;cursor:pointer;border:0}
+.btn-gold{background:linear-gradient(135deg,var(--gold-2),var(--gold));color:#2a1a05;box-shadow:0 10px 30px -10px rgba(212,168,75,.7)}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 16px 36px -10px rgba(212,168,75,.85)}
+.btn-ghost{border:1px solid rgba(255,255,255,.28);color:var(--white)}
+.btn-ghost:hover{background:rgba(255,255,255,.07)}
+.btn svg{width:18px;height:18px}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+.nav.scrolled{background:rgba(7,18,35,.86);backdrop-filter:blur(14px);border-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:74px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:42px;height:42px;border-radius:50%}
+.brand b{font-size:1.25rem;font-weight:700;color:var(--white);letter-spacing:.01em}
+.brand b span{color:var(--blue-2)}
+.brand small{display:block;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:500;margin-top:-3px}
+.links{display:flex;gap:30px;font-size:.92rem;color:var(--muted)}
+.links a:hover{color:var(--white)}
+.nav .btn{padding:10px 20px;font-size:.88rem}
+
+@media(max-width:520px){.brand small{display:none}.nav .btn{padding:9px 16px;font-size:.82rem;white-space:nowrap}.stack .cov{left:2%}}
+
+/* hero */
+.hero{min-height:100vh;display:flex;align-items:center;padding:130px 0 90px;overflow:hidden;
+  background:
+   radial-gradient(900px 600px at 82% 30%,rgba(143,29,63,.55),transparent 60%),
+   radial-gradient(700px 500px at 10% 90%,rgba(30,144,255,.20),transparent 60%),
+   linear-gradient(160deg,#0f2342 0%,var(--navy) 45%,var(--navy-2) 100%)}
+.circuit{position:absolute;inset:0;opacity:.22;pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;position:relative}
+.hero h1{font-size:clamp(2.4rem,5.2vw,4.2rem);letter-spacing:-.02em;margin:18px 0 22px}
+.hero h1 em{padding-right:.1em;font-family:Lora,serif;font-style:italic;font-weight:500;color:var(--gold-2)}
+.hero .lead{font-size:1.15rem}
+.cta-row{display:flex;flex-wrap:wrap;gap:14px;margin:34px 0 26px}
+.price-note{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:.92rem;color:var(--muted)}
+.price-note s{color:var(--muted)}
+.price-note strong{color:var(--gold-2);font-size:1.4rem}
+.code{font-weight:600;letter-spacing:.08em;color:var(--white);border:1px dashed var(--gold);padding:3px 10px;border-radius:8px}
+.stack{position:relative;height:520px}
+.stack img{position:absolute;border-radius:10px;box-shadow:0 40px 80px -20px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.08);background:#fff}
+.stack .p1{width:78%;right:0;top:40px;transform:rotate(3deg)}
+.stack .p2{width:74%;right:16%;top:120px;transform:rotate(-4deg)}
+.stack .cov{width:46%;left:-2%;top:190px;transform:rotate(-8deg);z-index:3}
+.badge{position:absolute;z-index:4;right:2%;bottom:14px;width:150px;height:150px;border-radius:50%;display:grid;place-items:center;text-align:center;
+  background:radial-gradient(circle at 30% 30%,var(--gold-2),var(--gold) 70%);color:#2a1a05;box-shadow:0 20px 40px -10px rgba(0,0,0,.6);transform:rotate(-10deg)}
+.badge small{display:block;font-size:.62rem;letter-spacing:.18em;font-weight:700}
+.badge b{display:block;font-size:2.4rem;line-height:1;font-weight:800}
+.badge i{display:block;font-style:normal;font-size:.68rem;font-weight:600;margin-top:4px}
+@media(max-width:960px){.hero .wrap{grid-template-columns:1fr}.stack{height:420px;max-width:560px;width:100%;margin-inline:auto}}
+@media(max-width:520px){.stack{height:330px}.badge{width:112px;height:112px}.badge b{font-size:1.8rem}}
+
+/* problem */
+.problem{background:linear-gradient(180deg,var(--navy-2),var(--navy))}
+.problem .wrap{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.quote{font-family:Lora,serif;font-style:italic;font-size:clamp(1.5rem,2.6vw,2.1rem);line-height:1.35;color:var(--white);border-left:3px solid var(--gold);padding-left:28px}
+.fails{display:grid;gap:14px}
+.fail{display:flex;gap:16px;align-items:flex-start;padding:20px 22px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.03)}
+.fail span{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(143,29,63,.5);color:var(--gold-2);font-weight:700;font-size:.9rem}
+@media(max-width:860px){.problem .wrap{grid-template-columns:1fr}}
+
+/* gates */
+.gates{background:radial-gradient(800px 500px at 50% 0%,rgba(30,144,255,.14),transparent 70%),var(--navy)}
+.gate-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.gate{position:relative;padding:26px 22px 24px;border-radius:var(--radius);background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid var(--line);transition:transform .25s,border-color .25s}
+.gate:hover{transform:translateY(-4px);border-color:rgba(77,168,255,.5)}
+.gate .n{font-size:.78rem;font-weight:700;letter-spacing:.14em;color:var(--blue-2)}
+.gate h3{margin:10px 0 8px;font-size:1.05rem}
+.gate p{font-size:.88rem;color:var(--muted);line-height:1.5}
+.verdicts{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px;align-items:center}
+.v{padding:9px 16px;border-radius:999px;font-size:.85rem;font-weight:600}
+.v.q{background:rgba(47,177,112,.16);color:#6fe0a6;border:1px solid rgba(47,177,112,.4)}
+.v.c{background:rgba(245,180,0,.14);color:#ffd35c;border:1px solid rgba(245,180,0,.4)}
+.v.d{background:rgba(228,70,60,.14);color:#ff8a80;border:1px solid rgba(228,70,60,.4)}
+.verdicts p{color:var(--muted);font-size:.92rem;flex-basis:100%;margin-top:6px}
+@media(max-width:980px){.gate-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.gate-grid{grid-template-columns:1fr}}
+
+/* steps */
+.how{background:linear-gradient(180deg,var(--navy),#101f38)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:s}
+.step{padding:28px;border-radius:var(--radius);border:1px solid var(--line);background:rgba(7,18,35,.55)}
+.step::before{counter-increment:s;content:"0" counter(s);display:block;font-size:2.2rem;font-weight:800;line-height:1;background:linear-gradient(135deg,var(--gold-2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:14px}
+.step p{color:var(--muted);font-size:.95rem;margin-top:6px}
+@media(max-width:900px){.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.steps{grid-template-columns:1fr}}
+
+/* report */
+.report{background:radial-gradient(900px 600px at 15% 20%,rgba(143,29,63,.6),transparent 65%),linear-gradient(180deg,var(--wine-2),#2b0a17)}
+.report .kicker{color:var(--gold-2)}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.page{margin:0}
+.page img{border-radius:10px;box-shadow:0 30px 60px -20px rgba(0,0,0,.7);background:#fff;cursor:zoom-in;transition:transform .25s}
+.page img:hover{transform:scale(1.03)}
+.page figcaption{margin-top:12px;font-size:.85rem;color:#e7cdd5}
+.page figcaption b{display:block;color:var(--white);font-weight:600}
+.example{margin-top:28px;font-size:.82rem;color:#d6b2bd}
+@media(max-width:900px){.gallery{grid-template-columns:1fr 1fr}}
+.lightbox{position:fixed;inset:0;z-index:80;background:rgba(3,8,16,.92);display:none;place-items:center;padding:20px}
+.lightbox.open{display:grid}
+.lightbox img{max-height:90vh;border-radius:8px}
+
+/* get */
+.get{background:var(--navy)}
+.get .wrap{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.ticks{list-style:none;display:grid;gap:14px;margin-top:28px}
+.ticks li{display:flex;gap:14px;align-items:flex-start;color:var(--ink)}
+.ticks li::before{content:"";flex:none;width:22px;height:22px;margin-top:2px;border-radius:50%;background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/13px no-repeat}
+.panel{padding:34px;border-radius:22px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(30,144,255,.10),rgba(255,255,255,.02))}
+.panel h3{font-size:1.05rem;color:var(--gold-2);margin-bottom:10px}
+.panel p{color:var(--muted);font-size:.95rem}
+.panel+.panel{margin-top:18px}
+@media(max-width:860px){.get .wrap{grid-template-columns:1fr}}
+
+/* products */
+.products{background:radial-gradient(900px 600px at 85% 10%,rgba(30,144,255,.16),transparent 65%),linear-gradient(180deg,#101f38,var(--navy-2))}
+.prod-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.prod{display:flex;flex-direction:column;padding:28px;border-radius:22px;border:1px solid var(--line);background:rgba(255,255,255,.035);position:relative}
+.prod.wide{grid-column:span 2}
+.prod.feature{grid-column:span 3;display:grid;grid-template-columns:240px 1fr auto;gap:36px;align-items:center;background:linear-gradient(135deg,rgba(110,22,48,.75),rgba(13,27,42,.9));border-color:rgba(212,168,75,.45)}
+.prod.feature img{border-radius:10px;box-shadow:0 30px 60px -20px rgba(0,0,0,.7)}
+.tag{align-self:flex-start;font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:6px 12px;border-radius:999px;margin-bottom:16px}
+.tag.now{background:var(--gold);color:#2a1a05}
+.tag.free{background:rgba(47,177,112,.18);color:#6fe0a6;border:1px solid rgba(47,177,112,.4)}
+.tag.soon{background:rgba(77,168,255,.14);color:var(--blue-2);border:1px solid rgba(77,168,255,.35)}
+.prod h3{margin-bottom:10px}
+.prod p{color:var(--muted);font-size:.93rem;flex:1}
+.prod .more{margin-top:20px;font-weight:600;font-size:.9rem;color:var(--blue-2)}
+.prod .more:hover{color:var(--white)}
+.prod .price{text-align:right}
+.prod .price s{color:var(--muted);font-size:1.1rem}
+.prod .price strong{display:block;font-size:3rem;line-height:1;color:var(--gold-2);font-weight:800;margin:4px 0}
+.prod .price small{display:block;color:var(--muted);font-size:.82rem;margin-bottom:18px}
+.order{margin-top:26px;font-size:.92rem;color:var(--muted)}
+.order b{color:var(--white)}
+@media(max-width:980px){.prod-grid{grid-template-columns:1fr 1fr}.prod.feature{grid-column:span 2;grid-template-columns:180px 1fr}.prod .price{grid-column:span 2;text-align:left}}
+@media(max-width:620px){.prod-grid{grid-template-columns:1fr}.prod.wide{grid-column:span 1}.prod.feature{grid-column:span 1;grid-template-columns:1fr}.prod.feature img{max-width:200px}.prod .price{grid-column:span 1}}
+
+/* founder */
+.founder{background:linear-gradient(180deg,var(--navy-2),var(--navy));overflow:hidden}
+.founder .wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:60px;align-items:center}
+.portrait{position:relative;aspect-ratio:4/5;max-width:440px;width:100%;margin-inline:auto}
+.portrait::before{content:"";position:absolute;inset:8% 4% 0;border-radius:50% 50% 24px 24px;background:radial-gradient(circle at 50% 30%,#23497f,var(--navy-3) 55%,#0a1a33 100%);border:2px solid rgba(212,168,75,.6);box-shadow:0 0 0 10px rgba(212,168,75,.06),0 40px 80px -30px rgba(30,144,255,.45)}
+.portrait img{position:absolute;inset:auto 0 0 0;width:100%;height:100%;object-fit:contain;object-position:bottom}
+.founder h2{margin:14px 0 6px}
+.founder .role{color:var(--gold-2);font-weight:500;margin-bottom:22px}
+.founder p{color:var(--muted);margin-bottom:16px;max-width:60ch}
+.founder p.kicker{color:var(--gold);margin-bottom:0}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;border:1px solid var(--line);font-size:.86rem;color:var(--ink);transition:border-color .2s,background .2s}
+.chip:hover{border-color:var(--blue-2);background:rgba(77,168,255,.08)}
+@media(max-width:860px){.founder .wrap{grid-template-columns:1fr}}
+
+/* faq */
+.faq{background:var(--navy)}
+.faq .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px}
+.qa{border-bottom:1px solid var(--line)}
+.qa summary{list-style:none;cursor:pointer;padding:22px 40px 22px 0;font-weight:600;color:var(--white);position:relative;font-size:1.02rem}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::after{content:"";position:absolute;right:6px;top:50%;width:12px;height:12px;border-right:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:translateY(-70%) rotate(45deg);transition:transform .25s}
+.qa[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+.qa p{padding:0 0 22px;color:var(--muted);max-width:68ch}
+.qa a{color:var(--blue-2)}
+@media(max-width:860px){.faq .wrap{grid-template-columns:1fr;gap:20px}}
+
+/* final */
+.final{text-align:center;background:radial-gradient(700px 400px at 50% 100%,rgba(212,168,75,.18),transparent 70%),radial-gradient(900px 600px at 50% 0%,rgba(143,29,63,.55),transparent 65%),var(--navy-2)}
+.final h2{max-width:20ch;margin:16px auto 18px}
+.final .lead{margin:0 auto}
+.final .cta-row{justify-content:center}
+
+footer{background:#050d1a;border-top:1px solid var(--line);padding:56px 0 34px;font-size:.88rem;color:var(--muted)}
+footer .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+footer h4{color:var(--white);font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px}
+footer ul{list-style:none;display:grid;gap:8px}
+footer a:hover{color:var(--white)}
+.legal{grid-column:1/-1;border-top:1px solid var(--line);padding-top:24px;margin-top:10px;font-size:.78rem;line-height:1.6}
+@media(max-width:760px){footer .wrap{grid-template-columns:1fr}}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+/* ===== Luxury corporate layer ===== */
+:root{--line:rgba(212,168,75,.18)}
+body{background:#060d1a}
+h1,h2{font-weight:600;letter-spacing:-.018em}
+.hero h1{font-weight:600;font-size:clamp(2.2rem,4.3vw,3.6rem)}
+.gold{background:linear-gradient(100deg,#F8E3A6,#D4A84B 55%,#B8862F);-webkit-background-clip:text;background-clip:text;color:transparent}
+.kicker,.kicker.blue{color:var(--gold);display:inline-flex;align-items:center;gap:14px}
+.kicker::before{content:"";width:38px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.final .kicker::after{content:"";width:38px;height:1px;background:linear-gradient(90deg,var(--gold),transparent)}
+.btn{border-radius:3px;letter-spacing:.08em;text-transform:uppercase;font-size:.8rem;padding:17px 30px}
+.btn-gold{background:linear-gradient(135deg,#F8E3A6 0%,#D4A84B 48%,#B8862F 100%);border:1px solid #F2CF7A;color:#1c1204}
+.btn-ghost{border:1px solid rgba(212,168,75,.55);color:var(--gold-2)}
+.btn-ghost:hover{background:rgba(212,168,75,.08)}
+.nav .btn{padding:11px 20px;font-size:.74rem}
+.gate,.step,.prod,.panel,.fail{border-radius:6px;border:1px solid rgba(212,168,75,.16);background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.008))}
+.gate::before,.step::after,.panel::before{content:"";position:absolute;top:-1px;left:24px;right:24px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.75}
+.step,.panel{position:relative}
+.gate:hover{border-color:rgba(212,168,75,.55);box-shadow:0 20px 40px -24px rgba(212,168,75,.35)}
+.gate .n{color:var(--gold)}
+.fail span{background:transparent;border:1px solid var(--gold);color:var(--gold-2)}
+.ticks li::before{background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F2CF7A' stroke-width='2.6'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/12px no-repeat;border:1px solid var(--gold)}
+.prod .more,.qa a,.lead a{color:var(--gold-2)!important}
+.prod .more:hover{color:var(--white)!important}
+.tag{border-radius:2px}
+.tag.soon{background:transparent;color:var(--gold-2);border:1px solid rgba(212,168,75,.45)}
+.tag.free{background:transparent}
+.prod.feature{border-color:rgba(212,168,75,.55);background:linear-gradient(135deg,rgba(110,22,48,.85),rgba(8,16,30,.95));box-shadow:0 40px 80px -40px rgba(110,22,48,.8)}
+.chip{border-radius:3px;border-color:rgba(212,168,75,.3)}
+.chip:hover{border-color:var(--gold);background:rgba(212,168,75,.08)}
+.qa{border-color:rgba(212,168,75,.14)}
+.price-note strong,.prod .price strong{background:linear-gradient(100deg,#F8E3A6,#D4A84B 60%,#B8862F);-webkit-background-clip:text;background-clip:text;color:transparent}
+.code{border-radius:3px}
+section+section::before{content:"";position:absolute;top:0;left:50%;width:min(1180px,100% - 32px);transform:translateX(-50%);height:1px;background:linear-gradient(90deg,transparent,rgba(212,168,75,.35),transparent)}
+.hero{background:radial-gradient(900px 600px at 82% 30%,rgba(110,22,48,.55),transparent 60%),radial-gradient(700px 500px at 8% 95%,rgba(212,168,75,.10),transparent 60%),linear-gradient(160deg,#0c1d38 0%,#08142a 45%,#050c19 100%)}
+.gates{background:radial-gradient(800px 500px at 50% 0%,rgba(212,168,75,.08),transparent 70%),#08142a}
+.how{background:linear-gradient(180deg,#08142a,#0a172e)}
+.problem{background:linear-gradient(180deg,#050c19,#08142a)}
+.get,.faq{background:#08142a}
+.products{background:radial-gradient(900px 600px at 85% 10%,rgba(212,168,75,.08),transparent 65%),linear-gradient(180deg,#0a172e,#050c19)}
+.founder{background:linear-gradient(180deg,#050c19,#08142a)}
+.final{overflow:hidden}
+.circuit{opacity:1}
+.circuit .base path{stroke:rgba(212,168,75,.22);stroke-width:1.1}
+.circuit .flows path{stroke:#F2CF7A;stroke-width:1.8;stroke-linecap:round;stroke-dasharray:70 1400;stroke-dashoffset:1470;animation:flow 7.2s linear infinite}
+.circuit .node{fill:#D4A84B;animation:pulse 7.2s ease-in-out infinite}
+@keyframes flow{to{stroke-dashoffset:0}}
+@keyframes pulse{0%,100%{opacity:.45}10%{opacity:1;filter:drop-shadow(0 0 6px #F2CF7A)}25%{opacity:.45}}
+@media(prefers-reduced-motion:reduce){.circuit .flows{display:none}.circuit .node{animation:none}}
+
+/* about + services */
+.about{background:radial-gradient(800px 500px at 90% 20%,rgba(110,22,48,.35),transparent 65%),#050c19}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.about-copy p{color:var(--muted);margin-bottom:18px;font-size:1.02rem}
+.about-copy .big{font-family:Lora,serif;font-style:italic;font-size:1.6rem;line-height:1.35;color:var(--white)}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:64px;border-top:1px solid rgba(212,168,75,.3);border-bottom:1px solid rgba(212,168,75,.3)}
+.pillar{padding:36px 32px}
+.pillar+.pillar{border-left:1px solid rgba(212,168,75,.18)}
+.pn{font-family:Lora,serif;font-style:italic;font-size:1.4rem;color:var(--gold)}
+.pillar h3{font-size:1.35rem;margin:8px 0 10px;letter-spacing:.02em}
+.pillar p{color:var(--muted);font-size:.95rem}
+.belief{font-family:Lora,serif;font-style:italic;font-size:clamp(1.4rem,2.6vw,2rem);color:var(--white);text-align:center;max-width:30ch;margin:70px auto 18px;line-height:1.4}
+.founded{text-align:center;color:var(--muted);font-size:.92rem}
+.founded a{color:var(--gold-2);font-weight:600}
+.services{background:linear-gradient(180deg,#08142a,#0a172e)}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.svc{position:relative;display:flex;flex-direction:column;padding:32px 26px;border-radius:6px;border:1px solid rgba(212,168,75,.18);background:linear-gradient(180deg,rgba(110,22,48,.22),rgba(255,255,255,.01));transition:transform .25s,border-color .25s}
+.svc:hover{transform:translateY(-4px);border-color:rgba(212,168,75,.55)}
+.svc::before{content:"";position:absolute;top:-1px;left:24px;right:24px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.sn{font-size:2rem;font-weight:700;background:linear-gradient(135deg,#F8E3A6,#B8862F);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1;margin-bottom:18px}
+.svc h3{margin-bottom:10px}
+.svc p{color:var(--muted);font-size:.93rem;flex:1}
+.svc .more{margin-top:20px;font-weight:600;font-size:.9rem;color:var(--gold-2)}
+.prod-grid{grid-template-columns:repeat(4,1fr)}
+.prod.feature{grid-column:span 4}
+@media(max-width:980px){.svc-grid{grid-template-columns:1fr 1fr}.prod-grid{grid-template-columns:1fr 1fr}.prod.feature{grid-column:span 2}}
+@media(max-width:860px){.about-grid{grid-template-columns:1fr;gap:24px}.pillars{grid-template-columns:1fr}.pillar+.pillar{border-left:0;border-top:1px solid rgba(212,168,75,.18)}}
+@media(max-width:620px){.svc-grid,.prod-grid{grid-template-columns:1fr}.prod.feature{grid-column:span 1}}
+
+/* nav fit */
+.links{gap:26px;white-space:nowrap;font-size:.9rem}
+.nav-right{display:flex;align-items:center;gap:12px}
+.nav .btn{white-space:nowrap}
+.menu-btn{display:none;width:42px;height:42px;border:1px solid rgba(212,168,75,.45);border-radius:3px;background:transparent;cursor:pointer;flex-direction:column;justify-content:center;align-items:center;gap:5px}
+.menu-btn span{display:block;width:18px;height:1.5px;background:var(--gold-2)}
+@media(max-width:1180px){.brand small{display:none}.links{gap:20px;font-size:.86rem}}
+@media(max-width:1060px){
+  .menu-btn{display:flex}
+  .links{display:none;position:absolute;top:74px;left:0;right:0;flex-direction:column;gap:0;padding:8px 16px 16px;background:rgba(5,12,25,.97);border-bottom:1px solid rgba(212,168,75,.25);font-size:1rem}
+  .links a{padding:14px 0;border-bottom:1px solid rgba(212,168,75,.12)}
+  .nav.open .links{display:flex}
+  .nav.open{background:rgba(5,12,25,.97)}
+}
+@media(max-width:420px){.nav .btn{padding:9px 12px;font-size:.68rem}.brand b{font-size:1.1rem}}
+@media(max-width:980px){.svc-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.svc-grid{grid-template-columns:1fr}}
+
+/* always-visible section links on smaller screens */
+.subnav{display:none}
+@media(max-width:1060px){
+  .subnav{display:flex;justify-content:center;gap:22px;overflow-x:auto;scrollbar-width:none;padding:0 16px 12px;font-size:.85rem;white-space:nowrap;color:var(--muted);background:linear-gradient(180deg,transparent,rgba(5,12,25,.0))}
+  .subnav::-webkit-scrollbar{display:none}
+  .subnav a{padding:4px 0;border-bottom:1px solid transparent}
+  .subnav a:hover{color:var(--white);border-bottom-color:var(--gold)}
+  .nav{background:rgba(5,12,25,.88);backdrop-filter:blur(14px);border-bottom-color:rgba(212,168,75,.18)}
+  .nav .wrap{height:64px}
+  .links{top:100px}
+  .hero{padding-top:150px}
+  section[id]{scroll-margin-top:110px}
+}
+@media(max-width:480px){.subnav{justify-content:flex-start;gap:18px;font-size:.8rem}}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="EvolvIQ home">
+      <img src="assets/logo.png" alt="EvolvIQ logo">
+      <div><b>Evolv<span>IQ</span><span class="tm" style="color:var(--muted)">™</span></b><small>Automation Made Human</small></div>
+    </a>
+    <nav class="links" aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#gates">The method</a>
+      <a href="#report">Sample report</a>
+      <a href="#products">Products</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-right"><a class="btn btn-gold buy" href="#">Get the workbook</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button></div>
+  </div>
+  <nav class="subnav" aria-label="Sections">
+    <a href="#about">About</a><a href="#services">Services</a><a href="#gates">Method</a><a href="#report">Report</a><a href="#products">Products</a><a href="#faq">FAQ</a>
+  </nav>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <svg class="circuit" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g class="base" fill="none"><path d="M0 620 H220 L300 540 H520"/><path d="M0 680 H260 L330 610 H460 L500 570"/><path d="M1200 120 H980 L900 200 H760"/><path d="M1200 180 H1020 L960 240 H880"/><path d="M140 0 V120 L220 200 V320"/><path d="M1060 800 V660 L980 580 V470"/><path d="M0 300 H90 L150 360 H330"/><path d="M1200 520 H1110 L1050 580 H900"/></g><g class="flows" fill="none" filter="url(#glow)"><path class="flow" style="animation-delay:0.0s" d="M0 620 H220 L300 540 H520"/><path class="flow" style="animation-delay:0.9s" d="M0 680 H260 L330 610 H460 L500 570"/><path class="flow" style="animation-delay:1.8s" d="M1200 120 H980 L900 200 H760"/><path class="flow" style="animation-delay:2.7s" d="M1200 180 H1020 L960 240 H880"/><path class="flow" style="animation-delay:3.6s" d="M140 0 V120 L220 200 V320"/><path class="flow" style="animation-delay:4.5s" d="M1060 800 V660 L980 580 V470"/><path class="flow" style="animation-delay:5.4s" d="M0 300 H90 L150 360 H330"/><path class="flow" style="animation-delay:6.3s" d="M1200 520 H1110 L1050 580 H900"/></g><g class="nodes"><circle class="node" style="animation-delay:2.0s" cx="520" cy="540" r="4"/><circle class="node" style="animation-delay:2.9s" cx="500" cy="570" r="4"/><circle class="node" style="animation-delay:3.8s" cx="760" cy="200" r="4"/><circle class="node" style="animation-delay:4.7s" cx="880" cy="240" r="4"/><circle class="node" style="animation-delay:5.6s" cx="220" cy="320" r="4"/><circle class="node" style="animation-delay:6.5s" cx="980" cy="470" r="4"/><circle class="node" style="animation-delay:7.4s" cx="330" cy="360" r="4"/><circle class="node" style="animation-delay:8.3s" cx="900" cy="580" r="4"/></g></svg>
+  <div class="wrap">
+    <div class="reveal">
+      <p class="kicker">EvolvIQ™ · Automation Made Human™</p>
+      <h1>Automation needs an arbiter. <em>We train</em> the business analysts who become it.</h1>
+      <p class="lead">EvolvIQ™ trains business analysts going into AI and automation projects. We develop structured templates, teach the method, and structure processes so robots and AI agents can execute them efficiently.</p>
+      <div class="cta-row">
+        <a class="btn btn-gold buy" href="#">Get the workbook
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-ghost" href="#services">Explore our services</a>
+      </div>
+      <div class="price-note">
+        <span><b style="color:var(--white);font-weight:600">New:</b> EvolvIQ™ Process Automation Qualification Workbook</span>
+        <s>$79</s><strong>$59</strong>
+        <span>with code <span class="code">ARMOR20</span> until 31 January 2027</span>
+      </div>
+    </div>
+    <div class="stack reveal" aria-hidden="true">
+      <img class="p1" src="assets/report-p2.jpg" alt="">
+      <img class="p2" src="assets/report-p1.jpg" alt="">
+      <img class="cov" src="assets/report-cover.jpg" alt="">
+      <div class="badge"><div><small>LAUNCH PRICE</small><b>$59</b><i>code ARMOR20</i></div></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="reveal">
+        <p class="kicker">About EvolvIQ</p>
+        <h2 style="margin-top:14px">We train business analysts to <span class="gold">structure processes for automation.</span></h2>
+      </div>
+      <div class="reveal about-copy">
+        <p class="big">Automation does not fail at the robot. It fails at the process.</p>
+        <p>Before any tool is chosen, someone has to decide whether the work is ready: whether its decisions follow rules, whether its path is stable, whether its exceptions are known. That person is the business analyst.</p>
+        <p>EvolvIQ™ exists to make the business analyst the arbiter of the process. We develop structured templates, train business analysts, and build process structures that robots and AI agents can execute: qualified, decomposed into atomic tasks, governed and traceable.</p>
+      </div>
+    </div>
+    <div class="pillars">
+      <div class="pillar reveal"><span class="pn">I</span><h3>Qualify</h3><p>Decide whether a process should be automated at all, with evidence leadership can sign.</p></div>
+      <div class="pillar reveal"><span class="pn">II</span><h3>Structure</h3><p>Decompose qualified work into atomic tasks and the business rules that govern them.</p></div>
+      <div class="pillar reveal"><span class="pn">III</span><h3>Govern</h3><p>Trace every requirement, decision and change back to its source and its approver.</p></div>
+    </div>
+    <blockquote class="belief reveal">“You do not need to learn every AI tool. You need to become the arbiter of the process.”</blockquote>
+    <p class="founded reveal">Founded by <a href="https://www.linkedin.com/in/damilola-m-obembe/" target="_blank" rel="noopener">Damilola M. Obembe</a>, Process Automation Architect, who trains business analysts for AI automation projects.</p>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker">Services</p>
+      <h2>How we work with <span class="gold">analysts and organizations.</span></h2>
+    </div>
+    <div class="svc-grid">
+      <article class="svc reveal">
+        <span class="sn">01</span>
+        <h3>Training for business analysts</h3>
+        <p>Courses that teach business analysts to qualify, structure and govern processes for AI and automation projects, built on the EvolvIQ™ method and real project examples.</p>
+        <a class="more notify" href="#" data-product="Training for business analysts">Ask about training →</a>
+      </article>
+      <article class="svc reveal">
+        <span class="sn">02</span>
+        <h3>Cohort programmes</h3>
+        <p>Learn the method alongside other business analysts, working through real processes together, step by step.</p>
+        <a class="more notify" href="#" data-product="Cohort programmes">Join the next cohort →</a>
+      </article>
+      <article class="svc reveal">
+        <span class="sn">03</span>
+        <h3>One-on-one coaching</h3>
+        <p>Coaching for business analysts moving into AI and automation projects: your process, your project, your next role.</p>
+        <a class="more notify" href="#" data-product="One-on-one coaching">Ask about coaching →</a>
+      </article>
+      <article class="svc reveal">
+        <span class="sn">04</span>
+        <h3>Team training</h3>
+        <p>Training for business analysis and automation teams, so every analyst qualifies and structures processes the same way.</p>
+        <a class="more notify" href="#" data-product="Team training">Train your team →</a>
+      </article>
+      <article class="svc reveal">
+        <span class="sn">05</span>
+        <h3>Process templates</h3>
+        <p>Structured workbooks for each step of the method, with definitions, worked examples and reports ready for leadership.</p>
+        <a class="more" href="#products">See the templates →</a>
+      </article>
+      <article class="svc reveal">
+        <span class="sn">06</span>
+        <h3>Process qualification for organizations</h3>
+        <p>Send us a process. We qualify it, decompose it into atomic tasks and hand your developers a structure they can build from.</p>
+        <a class="more notify" href="#" data-product="Process qualification for organizations">Talk to us →</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- GATES -->
+<section class="gates" id="gates">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker blue">The method</p>
+      <h2>Eight qualification gates. <span class="gold">One rule-based verdict.</span></h2>
+      <p class="lead">Each answer is a fixed choice, so two analysts reach the same verdict. No averaging: one structural failure cannot be hidden by high scores elsewhere.</p>
+    </div>
+    <div class="gate-grid">
+      <div class="gate reveal"><span class="n">GATE 01</span><h3>Decision Basis</h3><p>How are the decisions in this process made?</p></div>
+      <div class="gate reveal"><span class="n">GATE 02</span><h3>Human Judgment</h3><p>Where in the core steps does a person need discretion that a rule cannot replicate?</p></div>
+      <div class="gate reveal"><span class="n">GATE 03</span><h3>Standardization</h3><p>When different people make the same kind of decision, do they reach the same outcome?</p></div>
+      <div class="gate reveal"><span class="n">GATE 04</span><h3>Process Variability</h3><p>How much does the path through the process vary from one case to the next?</p></div>
+      <div class="gate reveal"><span class="n">GATE 05</span><h3>Process Stability</h3><p>Will the process itself change in the next 6 to 12 months?</p></div>
+      <div class="gate reveal"><span class="n">GATE 06</span><h3>Application Stability</h3><p>Will the applications this process uses change in the next 6 to 12 months, or do they break often?</p></div>
+      <div class="gate reveal"><span class="n">GATE 07</span><h3>Business Rule Stability</h3><p>How often do the business rules this process follows change, and is each change controlled?</p></div>
+      <div class="gate reveal"><span class="n">GATE 08</span><h3>Change Frequency</h3><p>How often are the day-to-day procedure, forms and handoffs changed?</p></div>
+    </div>
+    <div class="verdicts reveal">
+      <span class="v q">Qualified</span><span class="v c">Conditional</span><span class="v d">Disqualified: Remediable</span><span class="v d">Disqualified: Structural</span>
+      <p>Every verdict tells you what happens next: proceed, fix specific gates and reassess, or stop before money is spent.</p>
+    </div>
+  </div>
+</section>
+
+<!-- HOW -->
+<section class="how">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker">How it works</p>
+      <h2>From one process to a report leadership can sign.</h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><h3>Enter one business process</h3><p>Start with the process you have been asked to automate.</p></div>
+      <div class="step reveal"><h3>Answer the eight gates</h3><p>Pick from fixed answers. The workbook applies the rules.</p></div>
+      <div class="step reveal"><h3>Get the verdict</h3><p>Qualified, Conditional, or Disqualified (Remediable or Structural).</p></div>
+      <div class="step reveal"><h3>Record the evidence</h3><p>Name the document behind each gate and have the process owner attest it.</p></div>
+      <div class="step reveal"><h3>Score effort and value</h3><p>See where qualified processes sit on the effort-and-value quadrant.</p></div>
+      <div class="step reveal"><h3>Print the report</h3><p>A four-page branded PDF report for leadership.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- REPORT -->
+<section class="report" id="report">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker">Sample report</p>
+      <h2>The four pages you put in front of leadership.</h2>
+      <p class="lead" style="color:#e7cdd5">A fully attested process prints as a Final report. Anything less prints as a Draft, so no one mistakes an unfinished assessment for a decision.</p>
+    </div>
+    <div class="gallery">
+      <figure class="page reveal"><img src="assets/report-p1.jpg" alt="Sample report page 1: the gate decision for all eight gates" loading="lazy"><figcaption><b>Page 1</b>The gate decision for all eight gates</figcaption></figure>
+      <figure class="page reveal"><img src="assets/report-p2.jpg" alt="Sample report page 2: the roadmap for where the process goes next" loading="lazy"><figcaption><b>Page 2</b>Your roadmap: where the process goes next</figcaption></figure>
+      <figure class="page reveal"><img src="assets/report-p3.jpg" alt="Sample report page 3: what each failing gate needs" loading="lazy"><figcaption><b>Page 3</b>What each failing gate needs</figcaption></figure>
+      <figure class="page reveal"><img src="assets/report-p4.jpg" alt="Sample report page 4: evidence on file, attested by the process owner" loading="lazy"><figcaption><b>Page 4</b>Evidence on file, attested by the process owner</figcaption></figure>
+    </div>
+    <p class="example">Example report generated from one of the five worked examples in the workbook. Names and figures are examples.</p>
+  </div>
+</section>
+
+<!-- WHAT YOU GET -->
+<section class="get">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="kicker blue">What you get</p>
+      <h2 style="margin-top:14px">Everything to qualify a process in one sitting.</h2>
+      <ul class="ticks">
+        <li>The Excel workbook (Microsoft Excel desktop, no macros)</li>
+        <li>A Start Here guide inside the workbook</li>
+        <li>Gate definitions: each gate's question, permitted answers and the evidence it needs</li>
+        <li>Five worked examples, including two processes that fail</li>
+        <li>An Evidence Register with owner attestation</li>
+        <li>Effort and value scoring with the quadrant</li>
+        <li>A four-page Process Report, ready to print to PDF</li>
+      </ul>
+    </div>
+    <div class="reveal">
+      <div class="panel"><h3>Who it is for</h3><p>Business analysts, lead and senior BAs, and product managers on automation and AI projects, who must decide what to automate before any technology is chosen.</p></div>
+      <div class="panel"><h3>What it does not do</h3><p>It does not choose a tool or vendor. It does not decompose the process into atomic tasks, business rules and test cases; that is the separate Process Decomposition to Atomic Tasks™ template.</p></div>
+      <div class="panel"><h3>Instant download</h3><p>Checkout is handled securely by Gumroad. Your download link arrives by email the moment you buy.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products" id="products">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker blue">Products</p>
+      <h2>Tools for the business analyst <span class="gold">who leads the decision.</span></h2>
+    </div>
+    <div class="prod-grid">
+      <article class="prod feature reveal">
+        <img src="assets/report-cover.jpg" alt="EvolvIQ Process Automation Qualification Workbook sample report cover" loading="lazy">
+        <div>
+          <span class="tag now">Available now</span>
+          <h3 style="font-size:1.5rem">EvolvIQ™ Process Automation Qualification Workbook</h3>
+          <p style="margin-top:8px">Qualify a business process for automation before you select the technology. Eight gates, a rule-based verdict, an evidence register with owner attestation, effort and value scoring, and a four-page report for leadership.</p>
+        </div>
+        <div class="price">
+          <s>$79</s><strong>$59</strong><small>with code ARMOR20 until 31 Jan 2027</small>
+          <a class="btn btn-gold buy" href="#">Get the workbook</a>
+        </div>
+      </article>
+
+      <article class="prod reveal">
+        <span class="tag free">Free</span>
+        <h3>EvolvIQ™ Automation Opportunity Scorecard</h3>
+        <p>A free first look at whether a process is worth automating, with its Practitioner Guide and the Flagship Guide: Process Automation Implementation.</p>
+        <a class="more" href="https://damilolamobembe.notion.site/42aa76efa8758131ace9e7b765ab2a7f" target="_blank" rel="noopener">Get the free resources →</a>
+      </article>
+
+      <article class="prod reveal">
+        <span class="tag soon">Coming soon</span>
+        <h3>EvolvIQ™ Thinking Vault Kit</h3>
+        <p>Requirements governance for business analysts, on automation and traditional projects: traceability, decisions, business rules, risks and change impact in one linked workbook.</p>
+        <a class="more notify" href="#" data-product="Thinking Vault Kit">Tell me when it launches →</a>
+      </article>
+
+      <article class="prod reveal">
+        <span class="tag soon">Coming 2027</span>
+        <h3>EvolvIQ™ Process Decomposition to Atomic Tasks™ Template</h3>
+        <p>For a process that has qualified: decompose it into atomic tasks, business rules and test cases your developers can build from.</p>
+        <a class="more notify" href="#" data-product="Process Decomposition to Atomic Tasks Template">Tell me when it launches →</a>
+      </article>
+
+      <article class="prod reveal">
+        <span class="tag soon">Coming 2027</span>
+        <h3>EvolvIQ™ Execution Method Qualification</h3>
+        <p>Decide how each atomic task should be executed, and record why, before anything is built.</p>
+        <a class="more notify" href="#" data-product="Execution Method Qualification">Tell me when it launches →</a>
+      </article>
+
+    </div>
+    <p class="order reveal"><b>Start with qualification.</b> A process must pass qualification before it is decomposed into atomic tasks.</p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="wrap">
+    <div class="sec-head reveal" style="align-content:start">
+      <p class="kicker blue">FAQ</p>
+      <h2>Questions, answered.</h2>
+      <p class="lead">Something else? Email <a class="contact" href="#" style="color:var(--blue-2)"></a></p>
+    </div>
+    <div class="reveal">
+      <details class="qa"><summary>What software do I need?</summary><p>Microsoft Excel on desktop. There are no macros. It is designed for Excel; Google Sheets and Numbers have not been tested.</p></details>
+      <details class="qa"><summary>How long does it take?</summary><p>One process can be qualified in a single sitting once you have its documents to hand.</p></details>
+      <details class="qa"><summary>Can I use it for more than one process?</summary><p>Yes. The workbook has room for your own processes alongside the five worked examples.</p></details>
+      <details class="qa"><summary>Does it tell me which tool to buy?</summary><p>No. It decides whether the process is ready for automation. Tool and execution choices come after qualification.</p></details>
+      <details class="qa"><summary>What is in the report?</summary><p>The gate decision, a roadmap, what to fix for any failing gate, and the evidence on file. It prints as four pages.</p></details>
+      <details class="qa"><summary>How do I get the launch price?</summary><p>Use the code ARMOR20 at checkout for $20 off, so you pay $59 instead of $79. The code runs until 31 January 2027. The buttons on this page apply it for you.</p></details>
+      <details class="qa"><summary>How do I receive the workbook?</summary><p>Checkout is handled by Gumroad. As soon as you pay, you get a download link on screen and by email.</p></details>
+      <details class="qa"><summary>Is the free scorecard the same as the workbook?</summary><p>No. The free Automation Opportunity Scorecard is a first look. The workbook is the full eight-gate qualification, with the evidence register, owner attestation, effort and value scoring and the four-page report.</p></details>
+      <details class="qa"><summary>Can I share the workbook with my team?</summary><p>The licence covers the purchaser only. Each user needs their own copy. Reports you produce with it are yours to share.</p></details>
+      <details class="qa"><summary>Do you work with organizations?</summary><p>Yes. Email us about copies for your team or about done-for-you qualification of your processes.</p></details>
+      <details class="qa"><summary>Can I get a refund?</summary><p>Because this is a digital download, there are no refunds once the file has been downloaded. If the file does not work, email us and we will help.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final">
+  <svg class="circuit" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><filter id="glow2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g class="base" fill="none"><path d="M0 620 H220 L300 540 H520"/><path d="M0 680 H260 L330 610 H460 L500 570"/><path d="M1200 120 H980 L900 200 H760"/><path d="M1200 180 H1020 L960 240 H880"/><path d="M140 0 V120 L220 200 V320"/><path d="M1060 800 V660 L980 580 V470"/><path d="M0 300 H90 L150 360 H330"/><path d="M1200 520 H1110 L1050 580 H900"/></g><g class="flows" fill="none" filter="url(#glow2)"><path class="flow" style="animation-delay:0.0s" d="M0 620 H220 L300 540 H520"/><path class="flow" style="animation-delay:0.9s" d="M0 680 H260 L330 610 H460 L500 570"/><path class="flow" style="animation-delay:1.8s" d="M1200 120 H980 L900 200 H760"/><path class="flow" style="animation-delay:2.7s" d="M1200 180 H1020 L960 240 H880"/><path class="flow" style="animation-delay:3.6s" d="M140 0 V120 L220 200 V320"/><path class="flow" style="animation-delay:4.5s" d="M1060 800 V660 L980 580 V470"/><path class="flow" style="animation-delay:5.4s" d="M0 300 H90 L150 360 H330"/><path class="flow" style="animation-delay:6.3s" d="M1200 520 H1110 L1050 580 H900"/></g><g class="nodes"><circle class="node" style="animation-delay:2.0s" cx="520" cy="540" r="4"/><circle class="node" style="animation-delay:2.9s" cx="500" cy="570" r="4"/><circle class="node" style="animation-delay:3.8s" cx="760" cy="200" r="4"/><circle class="node" style="animation-delay:4.7s" cx="880" cy="240" r="4"/><circle class="node" style="animation-delay:5.6s" cx="220" cy="320" r="4"/><circle class="node" style="animation-delay:6.5s" cx="980" cy="470" r="4"/><circle class="node" style="animation-delay:7.4s" cx="330" cy="360" r="4"/><circle class="node" style="animation-delay:8.3s" cx="900" cy="580" r="4"/></g></svg>
+  <div class="wrap reveal" style="position:relative">
+    <p class="kicker">Automation Made Human™</p>
+    <h2>Become the arbiter of the process.</h2>
+    <p class="lead">Every company is moving to automation. Walk into your next project with a method, not a guess.</p>
+    <div class="cta-row">
+      <a class="btn btn-gold buy" href="#">Get the workbook for $59</a>
+      <a class="btn btn-ghost" href="#products">See all products</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="brand" href="#top"><img src="assets/logo.png" alt=""><div><b>Evolv<span>IQ</span></b><small>Automation Made Human</small></div></a>
+      <p style="margin-top:16px;max-width:38ch">Training AI business analysts going into automation projects.</p>
+    </div>
+    <div>
+      <h4>Explore</h4>
+      <ul><li><a href="#about">About</a></li><li><a href="#services">Services</a></li><li><a href="#gates">The method</a></li><li><a href="#report">Sample report</a></li><li><a href="#products">Products</a></li><li><a href="#faq">FAQ</a></li></ul>
+    </div>
+    <div>
+      <h4>Follow EvolvIQ</h4>
+      <ul>
+        <li><a href="https://www.linkedin.com/company/evolviqautomation" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://www.instagram.com/evolviqautomation" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="https://www.tiktok.com/@evolviqautomation" target="_blank" rel="noopener">TikTok</a></li>
+        <!-- FACEBOOK: add the EvolvIQ Facebook Page link here -->
+        <li><a class="contact" href="#"></a></li>
+      </ul>
+    </div>
+    <p class="legal">© 2026 EvolvIQ™. All rights reserved. The EvolvIQ™ Process Automation Qualification Workbook and all EvolvIQ™ methods are EvolvIQ intellectual property, licensed to the purchaser only. They may not be resold, redistributed, shared or uploaded, in whole or in part. Payments are processed by Gumroad.</p>
+  </div>
+</footer>
+
+<div class="lightbox" id="lb" role="dialog" aria-label="Report page"><img alt=""></div>
+
+<script>
+/* ===== EDIT THESE TWO LINES ONLY ===== */
+const CONTACT_EMAIL = "contact@evolviqautomation.com";
+const BUY_URL = "https://evolviqautomation.gumroad.com/l/qualification-workbook/ARMOR20?utm_source=website&utm_medium=evolviq_site&utm_campaign=launch";
+/* ===================================== */
+
+document.querySelectorAll('.buy').forEach(a=>{a.href=BUY_URL;a.target="_blank";a.rel="noopener"});
+document.querySelectorAll('.contact').forEach(a=>{a.href="mailto:"+CONTACT_EMAIL;a.textContent=CONTACT_EMAIL});
+document.querySelectorAll('.notify').forEach(a=>{
+  const p=a.dataset.product;
+  a.href="mailto:"+CONTACT_EMAIL+"?subject="+encodeURIComponent("EvolvIQ: "+p)+"&body="+encodeURIComponent("Hello EvolvIQ,\n\nPlease let me know about the "+p+".\n\nThank you.");
+});
+
+const nav=document.getElementById('nav');
+const mb=document.getElementById('menuBtn');
+mb.addEventListener('click',()=>{const o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
+document.querySelectorAll('.links a,.subnav a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');mb.setAttribute('aria-expanded','false')}));
+const onScroll=()=>nav.classList.toggle('scrolled',window.scrollY>30);
+onScroll();window.addEventListener('scroll',onScroll,{passive:true});
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+const lb=document.getElementById('lb'),lbi=lb.querySelector('img');
+document.querySelectorAll('.page img').forEach(img=>img.addEventListener('click',()=>{lbi.src=img.src;lbi.alt=img.alt;lb.classList.add('open')}));
+lb.addEventListener('click',()=>lb.classList.remove('open'));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open')});
+</script>
+</body>
+</html>
