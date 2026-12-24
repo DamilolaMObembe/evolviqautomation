@@ -129,6 +129,37 @@
     </div>
   </div>
 </section>
+
+<!-- SIGN-UP (MailerLite) -->
+<section class="brief" id="brief">
+  <div class="wrap brief-grid">
+    <div class="reveal">
+      <p class="kicker">The EvolvIQ™ Brief</p>
+      <h2>Stay ahead of <span class="gold">the automation shift.</span></h2>
+      <p class="lead">One short email with what matters to business analysts moving into AI and automation. Unsubscribe anytime.</p>
+      <ul class="brief-list">
+        <li><b>AI BA job alerts</b><span>New AI, automation and RPA analyst roles, US, UK, Africa, the Middle East and remote.</span></li>
+        <li><b>New templates and products</b><span>First access and launch prices on new EvolvIQ™ workbooks.</span></li>
+        <li><b>AI business analyst insights</b><span>The news, methods and moves shaping our profession.</span></li>
+      </ul>
+    </div>
+    <form class="brief-form reveal" id="briefForm" novalidate>
+      <label for="bName">First name</label>
+      <input id="bName" name="fields[name]" type="text" autocomplete="given-name" placeholder="Your first name">
+      <label for="bEmail">Email</label>
+      <input id="bEmail" name="fields[email]" type="email" autocomplete="email" placeholder="you@example.com" required>
+      <fieldset>
+        <legend>Send me</legend>
+        <label class="chk"><input type="checkbox" name="interest" value="jobs" checked> Job alerts</label>
+        <label class="chk"><input type="checkbox" name="interest" value="products" checked> New products</label>
+        <label class="chk"><input type="checkbox" name="interest" value="news" checked> Insights and news</label>
+      </fieldset>
+      <button class="btn btn-gold" type="submit">Join the Brief</button>
+      <p class="brief-msg" id="briefMsg" role="status"></p>
+      <p class="brief-fine">By joining you agree to receive emails from EvolvIQ™. We never sell your details.</p>
+    </form>
+  </div>
+</section>
 </main>
 
 <footer>
@@ -190,6 +221,29 @@ function drawNews(){
   const mb=document.getElementById('moreNews');mb.hidden=NEWS.length<=nShown;mb.onclick=()=>{nShown+=15;drawNews()};
 }
 fetch('data/news.json',{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject()).then(d=>{NEWS=d.items||[];document.getElementById('newsUpdated').textContent="Updated "+new Date(d.updated).toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'});drawNews()}).catch(()=>{document.getElementById('newsList').innerHTML='<p class="empty">The first headlines are being collected. Check back shortly.</p>'});
+</script>
+<script>
+/* ===== MailerLite: paste the form's action URL and group IDs here once set up ===== */
+const ML_ACTION = "";            // e.g. https://assets.mailerlite.com/jsonp/ACCOUNT_ID/forms/FORM_ID/subscribe
+const ML_GROUPS = {jobs:"", products:"", news:""};
+(function(){
+  const f=document.getElementById('briefForm'); if(!f) return;
+  const msg=document.getElementById('briefMsg');
+  f.addEventListener('submit',async e=>{
+    e.preventDefault();
+    const email=f.querySelector('#bEmail').value.trim();
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){msg.textContent="Please enter a valid email address.";return}
+    if(!ML_ACTION){msg.textContent="Sign-ups open very soon. Thank you for your interest.";return}
+    const data=new FormData();
+    data.append('fields[email]',email);
+    data.append('fields[name]',f.querySelector('#bName').value.trim());
+    [...f.querySelectorAll('input[name=interest]:checked')].forEach(c=>{if(ML_GROUPS[c.value])data.append('groups[]',ML_GROUPS[c.value])});
+    data.append('ml-submit','1');data.append('anticsrf','true');
+    msg.textContent="Joining…";
+    try{await fetch(ML_ACTION,{method:'POST',body:data,mode:'no-cors'});msg.textContent="You're in. Check your inbox to confirm.";f.reset()}
+    catch(err){msg.textContent="Something went wrong. Please try again."}
+  });
+})();
 </script>
 </body>
 </html>
