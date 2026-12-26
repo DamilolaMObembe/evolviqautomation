@@ -364,3 +364,8 @@ section+section::before{content:"";position:absolute;top:0;left:50%;width:min(11
 
 @media(max-width:1500px){.brand small{display:none}}
 @media(max-width:1300px) and (min-width:1061px){.links{gap:16px;font-size:.84rem}}
+
+/* footer social links */
+footer a.soc{display:inline-flex;align-items:center;gap:10px}
+footer a.soc svg{width:34px;height:34px;padding:8px;border:1px solid rgba(212,174,95,.55);border-radius:50%;color:#d4ae5f;transition:background .2s,color .2s}
+footer a.soc:hover svg{background:#d4ae5f;color:#1a0610}
