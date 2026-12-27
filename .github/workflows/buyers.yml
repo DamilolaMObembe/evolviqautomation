@@ -1,0 +1,28 @@
+name: Gumroad buyers to MailerLite
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gumroad-buyers
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Add new buyers to the MailerLite Buyers group
+        env:
+          GUMROAD_TOKEN: ${{ secrets.GUMROAD_TOKEN }}
+          MAILERLITE_TOKEN: ${{ secrets.MAILERLITE_TOKEN }}
+        run: python scripts/gumroad_buyers.py
