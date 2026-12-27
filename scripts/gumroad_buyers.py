@@ -40,18 +40,33 @@ def gumroad_sales():
     return sales
 
 
-def add_to_mailerlite(email, name):
-    body = {"email": email, "groups": [BUYERS_GROUP]}
-    if name:
-        body["fields"] = {"name": name.split()[0]}
+def ml_request(method, path, body=None):
     req = urllib.request.Request(
-        "https://connect.mailerlite.com/api/subscribers",
-        data=json.dumps(body).encode(),
-        method="POST",
+        "https://connect.mailerlite.com/api" + path,
+        data=json.dumps(body).encode() if body is not None else None,
+        method=method,
         headers={"Authorization": "Bearer " + MAILERLITE_TOKEN,
                  "Content-Type": "application/json", "Accept": "application/json"})
     with urllib.request.urlopen(req, timeout=30) as r:
-        return r.status
+        raw = r.read().decode()
+        return json.loads(raw) if raw else {}
+
+
+def add_to_mailerlite(email, name):
+    """Create or update the subscriber, then assign them to the Buyers group.
+
+    Assigning through the group endpoint is what starts the MailerLite
+    automation "when subscriber joins group".
+    """
+    body = {"email": email}
+    if name:
+        body["fields"] = {"name": name.split()[0]}
+    sub = ml_request("POST", "/subscribers", body)
+    sub_id = (sub.get("data") or {}).get("id")
+    if not sub_id:
+        raise RuntimeError("no subscriber id returned")
+    ml_request("POST", f"/subscribers/{sub_id}/groups/{BUYERS_GROUP}")
+    return True
 
 
 def main():
