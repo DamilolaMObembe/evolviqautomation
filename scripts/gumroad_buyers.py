@@ -55,6 +55,15 @@ def add_to_mailerlite(email, name):
 
 
 def main():
+    test_email = os.environ.get("TEST_EMAIL", "").strip().lower()
+    if test_email:
+        # Only EvolvIQ's own mailbox may be used for tests.
+        if not test_email.endswith("@evolviqautomation.com"):
+            print("Test address must be an @evolviqautomation.com address.")
+            return 1
+        add_to_mailerlite(test_email, "Buyer Test")
+        print("Test buyer added to the Buyers group.")
+        return 0
     if not GUMROAD_TOKEN or not MAILERLITE_TOKEN:
         print("GUMROAD_TOKEN or MAILERLITE_TOKEN secret not set yet; nothing to do.")
         return 0
