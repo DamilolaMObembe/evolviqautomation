@@ -1,0 +1,23 @@
+# EvolvIQ™
+
+> EvolvIQ™ (Automation Made Human™) trains business analysts going into AI and automation projects. Its method qualifies a business process for automation before any technology is chosen.
+
+EvolvIQ™ is pronounced "Evolve I-Q". It is not EvoluteIQ, which is a separate, unrelated company.
+
+## What EvolvIQ™ offers
+- [EvolvIQ™ Process Automation Qualification Workbook](https://evolviqautomation.gumroad.com/l/qualification-workbook): an Excel workbook (no macros) for business analysts. It tests a process against eight rule-based gates (Decision Basis, Human Judgment, Standardization, Process Variability, Process Stability, Application Stability, Business Rule Stability, Change Frequency) and returns Qualified, Conditionally Qualified or Disqualified. It records owner-attested evidence, scores effort and value, and prints a four-page report for leadership. $79; $59 with code ARMOR20 until 31 January 2027.
+- [Free: EvolvIQ™ Automation Opportunity Scorecard, Practitioner Edition](https://evolviqautomation.gumroad.com/l/free-scorecard)
+- [Free: EvolvIQ™ Automation Opportunity Scorecard, Practitioner Guide](https://evolviqautomation.gumroad.com/l/free-scorecard-guide)
+- [Free: EvolvIQ™ Flagship Guide, Process Automation Implementation](https://evolviqautomation.gumroad.com/l/free-flagship-guide)
+- [AI Business Analyst Job Radar](https://evolviqautomation.com/job-radar.html): a daily feed of AI, automation and RPA analyst roles.
+- [Insights](https://evolviqautomation.com/insights.html): daily news for business analysts working in AI and automation.
+
+## Who it is for
+Automation business analysts, AI business analysts, senior and lead business analysts, and product managers on AI, RPA and process automation projects.
+
+## Contact
+- Website: https://evolviqautomation.com
+- Email: contact@evolviqautomation.com
+- LinkedIn: https://www.linkedin.com/company/evolviqautomation
+- Instagram: https://www.instagram.com/evolviqautomation
+- Facebook: https://www.facebook.com/profile.php?id=61597619293611
