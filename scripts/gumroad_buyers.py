@@ -15,10 +15,10 @@ import urllib.request
 
 GUMROAD_TOKEN = os.environ.get("GUMROAD_TOKEN", "").strip()
 MAILERLITE_TOKEN = os.environ.get("MAILERLITE_TOKEN", "").strip()
-BUYERS_GROUP = os.environ.get("ML_BUYERS_GROUP", "208006417665230159").strip()
+BUYERS_GROUP = os.environ.get("ML_BUYERS_GROUP", "208006417665230159").strip()  # MailerLite "Paid buyers"
 # Optional: MailerLite group for free ($0) Scorecard downloads. Until it is set,
 # free downloads are skipped (Gumroad's own receipt still delivers the file).
-FREE_GROUP = os.environ.get("ML_FREE_GROUP", "").strip()
+FREE_GROUP = os.environ.get("ML_FREE_GROUP", "").strip() or "208232767471748668"  # MailerLite "Free buyers"
 # Only orders of this paid product go to the Buyers group.
 PAID_PRODUCT = "process automation qualification workbook"
 LOOKBACK_DAYS = 2
