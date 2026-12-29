@@ -16,7 +16,22 @@ import urllib.request
 GUMROAD_TOKEN = os.environ.get("GUMROAD_TOKEN", "").strip()
 MAILERLITE_TOKEN = os.environ.get("MAILERLITE_TOKEN", "").strip()
 BUYERS_GROUP = os.environ.get("ML_BUYERS_GROUP", "208006417665230159").strip()
+# Optional: MailerLite group for free ($0) Scorecard downloads. Until it is set,
+# free downloads are skipped (Gumroad's own receipt still delivers the file).
+FREE_GROUP = os.environ.get("ML_FREE_GROUP", "").strip()
+# Only orders of this paid product go to the Buyers group.
+PAID_PRODUCT = "process automation qualification workbook"
 LOOKBACK_DAYS = 2
+
+
+def is_paid_workbook(sale):
+    """True only for a paid order of the EvolvIQ Process Automation Qualification Workbook."""
+    name = (sale.get("product_name") or "").lower()
+    try:
+        price = int(sale.get("price") or 0)
+    except (TypeError, ValueError):
+        price = 0
+    return PAID_PRODUCT in name and price > 0
 
 
 def get_json(url, headers=None):
@@ -52,7 +67,7 @@ def ml_request(method, path, body=None):
         return json.loads(raw) if raw else {}
 
 
-def add_to_mailerlite(email, name):
+def add_to_mailerlite(email, name, group=None):
     """Create or update the subscriber, then assign them to the Buyers group.
 
     Assigning through the group endpoint is what starts the MailerLite
@@ -65,7 +80,7 @@ def add_to_mailerlite(email, name):
     sub_id = (sub.get("data") or {}).get("id")
     if not sub_id:
         raise RuntimeError("no subscriber id returned")
-    ml_request("POST", f"/subscribers/{sub_id}/groups/{BUYERS_GROUP}")
+    ml_request("POST", f"/subscribers/{sub_id}/groups/{group or BUYERS_GROUP}")
     return True
 
 
@@ -83,24 +98,39 @@ def main():
         print("GUMROAD_TOKEN or MAILERLITE_TOKEN secret not set yet; nothing to do.")
         return 0
     sales = gumroad_sales()
-    ok = skipped = failed = 0
+    ok = free_ok = free_skipped = skipped = failed = 0
     seen = set()
     for s in sales:
         email = (s.get("email") or "").strip().lower()
-        if not email or email in seen:
+        paid = is_paid_workbook(s)
+        key = (email, paid)
+        if not email or key in seen:
             continue
-        seen.add(email)
+        seen.add(key)
         if s.get("refunded") or s.get("chargedback") or s.get("disputed"):
             skipped += 1
             continue
+        if not paid:
+            # Free downloads (and any other product) never get the paid buyer email.
+            if not FREE_GROUP:
+                free_skipped += 1
+                continue
+            group = FREE_GROUP
+        else:
+            group = BUYERS_GROUP
         try:
-            add_to_mailerlite(email, (s.get("full_name") or "").strip())
-            ok += 1
+            add_to_mailerlite(email, (s.get("full_name") or "").strip(), group)
+            if paid:
+                ok += 1
+            else:
+                free_ok += 1
         except Exception as e:  # never print the email
             failed += 1
-            print("One buyer could not be added:", type(e).__name__, getattr(e, "code", ""))
-    print(f"Sales checked: {len(sales)} · buyers synced: {ok} · skipped (refunded): {skipped} · failed: {failed}")
-    return 1 if failed and not ok else 0
+            print("One contact could not be added:", type(e).__name__, getattr(e, "code", ""))
+    print(f"Sales checked: {len(sales)} · paid buyers synced: {ok} · free downloads synced: {free_ok}"
+          f" · free downloads skipped (no free group yet): {free_skipped}"
+          f" · skipped (refunded): {skipped} · failed: {failed}")
+    return 1 if failed and not (ok or free_ok) else 0
 
 
 if __name__ == "__main__":

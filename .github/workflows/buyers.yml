@@ -31,4 +31,5 @@ jobs:
           GUMROAD_TOKEN: ${{ secrets.GUMROAD_TOKEN }}
           MAILERLITE_TOKEN: ${{ secrets.MAILERLITE_TOKEN }}
           TEST_EMAIL: ${{ github.event.inputs.test_email }}
+          ML_FREE_GROUP: ${{ vars.ML_FREE_GROUP }}
         run: python scripts/gumroad_buyers.py
