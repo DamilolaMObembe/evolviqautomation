@@ -1,6 +1,26 @@
 {
- "updated": "2026-12-28T11:03:35Z",
+ "updated": "2026-12-29T11:01:32Z",
  "jobs": [
+  {
+   "title": "Senior Business Analyst - Freelance",
+   "company": "Lingaro",
+   "location": "Poland",
+   "country": "Remote",
+   "date": "2026-12-28T15:27:24Z",
+   "url": "https://jobicy.com/jobs/172501-senior-business-analyst-freelance",
+   "role": "AI",
+   "source": "Jobicy"
+  },
+  {
+   "title": "Business Analyst",
+   "company": "webAI",
+   "location": "USA",
+   "country": "Remote",
+   "date": "2026-12-28T13:17:47Z",
+   "url": "https://jobicy.com/jobs/172482-business-analyst-5",
+   "role": "AI",
+   "source": "Jobicy"
+  },
   {
    "title": "Business Analyst (Mexico Based) - Global Services Company",
    "company": "Truelogic",
@@ -10,16 +30,6 @@
    "url": "https://jobicy.com/jobs/172055-business-analyst-mexico-based-global-services-company-2",
    "role": "Automation",
    "source": "Jobicy"
-  },
-  {
-   "title": "HR Process Analyst",
-   "company": "Zillow",
-   "location": "United States",
-   "country": "Remote",
-   "date": "2026-12-23T10:59:12Z",
-   "url": "https://himalayas.app/companies/zillow/jobs/hr-process-analyst?utm_source=api",
-   "role": "AI",
-   "source": "Himalayas"
   },
   {
    "title": "Finance AI & Automation Analyst",
@@ -108,6 +118,16 @@
    "country": "Remote",
    "date": "2026-12-11T20:59:51Z",
    "url": "https://himalayas.app/companies/corndel/jobs/coach-business-impact-with-ai-ai4-business-analyst-level-4?utm_source=api",
+   "role": "AI",
+   "source": "Himalayas"
+  },
+  {
+   "title": "Senior Business System/Process Analyst",
+   "company": "Panasonic Well",
+   "location": "United States",
+   "country": "Remote",
+   "date": "2026-12-07T09:12:12Z",
+   "url": "https://himalayas.app/companies/panasonic/jobs/senior-business-system-process-analyst?utm_source=api",
    "role": "AI",
    "source": "Himalayas"
   },
