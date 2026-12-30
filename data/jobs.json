@@ -1,6 +1,16 @@
 {
- "updated": "2026-12-29T11:01:32Z",
+ "updated": "2026-12-30T10:56:58Z",
  "jobs": [
+  {
+   "title": "Mission Data & AI Business Analyst",
+   "company": "DecisionPoint Corporation",
+   "location": "United States",
+   "country": "Remote",
+   "date": "2026-12-29T19:34:37Z",
+   "url": "https://himalayas.app/companies/decisionpoint-corporation/jobs/mission-data-ai-business-analyst?utm_source=api",
+   "role": "AI",
+   "source": "Himalayas"
+  },
   {
    "title": "Senior Business Analyst - Freelance",
    "company": "Lingaro",
@@ -32,14 +42,14 @@
    "source": "Jobicy"
   },
   {
-   "title": "Finance AI & Automation Analyst",
-   "company": "Experiencegift",
-   "location": "Amsterdam, Noord-Holland, Netherlands",
-   "country": "Europe",
-   "date": "2026-12-23T03:31:50Z",
-   "url": "https://www.arbeitnow.nl/jobs/companies/experiencegift/finance-ai-automation-analyst-amsterdam-274254",
-   "role": "Automation",
-   "source": "Arbeitnow"
+   "title": "HR Process Analyst",
+   "company": "Zillow",
+   "location": "United States",
+   "country": "Remote",
+   "date": "2026-12-23T10:59:12Z",
+   "url": "https://himalayas.app/companies/zillow/jobs/hr-process-analyst?utm_source=api",
+   "role": "AI",
+   "source": "Himalayas"
   },
   {
    "title": "Data, Reporting & Automation Analyst (Payroll)",
