@@ -1,6 +1,26 @@
 {
- "updated": "2026-12-30T10:56:58Z",
+ "updated": "2026-12-31T17:55:26Z",
  "jobs": [
+  {
+   "title": "Business Systems & AI Analyst",
+   "company": "Full Stack Supply Co",
+   "location": "Chamonix, France",
+   "country": "Europe",
+   "date": "2026-12-31T14:20:11Z",
+   "url": "https://www.arbeitnow.fr/jobs/companies/full-stack-supply-co/business-systems-ai-analyst-chamonix-465554",
+   "role": "AI",
+   "source": "Arbeitnow"
+  },
+  {
+   "title": "Business Systems Analyst ~ Automation",
+   "company": "NASA Federal Credit Union",
+   "location": "United States",
+   "country": "Remote",
+   "date": "2026-12-30T19:32:49Z",
+   "url": "https://himalayas.app/companies/nasa-federal-credit-union/jobs/business-systems-analyst-automation?utm_source=api",
+   "role": "Automation",
+   "source": "Himalayas"
+  },
   {
    "title": "Mission Data & AI Business Analyst",
    "company": "DecisionPoint Corporation",
@@ -29,16 +49,6 @@
    "date": "2026-12-28T13:17:47Z",
    "url": "https://jobicy.com/jobs/172482-business-analyst-5",
    "role": "AI",
-   "source": "Jobicy"
-  },
-  {
-   "title": "Business Analyst (Mexico Based) - Global Services Company",
-   "company": "Truelogic",
-   "location": "Mexico",
-   "country": "Remote",
-   "date": "2026-12-27T02:41:22Z",
-   "url": "https://jobicy.com/jobs/172055-business-analyst-mexico-based-global-services-company-2",
-   "role": "Automation",
    "source": "Jobicy"
   },
   {
@@ -218,26 +228,6 @@
    "country": "Remote",
    "date": "2026-11-19T18:13:33Z",
    "url": "https://himalayas.app/companies/parvana/jobs/business-analyst-data-ai?utm_source=api",
-   "role": "AI",
-   "source": "Himalayas"
-  },
-  {
-   "title": "Business Systems Analyst ~ Automation",
-   "company": "NASA Federal Credit Union",
-   "location": "United States",
-   "country": "Remote",
-   "date": "2026-11-19T17:00:25Z",
-   "url": "https://himalayas.app/companies/nasa-federal-credit-union/jobs/business-systems-analyst-automation?utm_source=api",
-   "role": "Automation",
-   "source": "Himalayas"
-  },
-  {
-   "title": "Business Analyst - AI",
-   "company": "Maintain Technology Consulting",
-   "location": "Philippines",
-   "country": "Remote",
-   "date": "2026-11-19T16:59:50Z",
-   "url": "https://himalayas.app/companies/maintain-technology-consulting/jobs/business-analyst-ai?utm_source=api",
    "role": "AI",
    "source": "Himalayas"
   },
