@@ -73,11 +73,14 @@ input:focus{outline:3px solid rgba(212,168,75,.5);outline-offset:1px}
 .ok .tick{width:78px;height:78px;border-radius:50%;background:var(--wine);color:var(--gold-2);font-size:2.4rem;display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
 .ok h2{font-size:1.5rem}.ok p{color:var(--muted);margin-top:8px;font-size:.95rem}
 .dl{display:flex;align-items:center;justify-content:center;height:56px;border-radius:12px;background:linear-gradient(135deg,#F0CB73,#C9973E);color:var(--wine);font-weight:800;font-size:1.05rem;text-decoration:none;margin-top:18px}
+.dl2{background:var(--wine);color:var(--gold-2);border:2px solid var(--gold);font-size:.92rem;height:auto;min-height:52px;padding:10px 14px;text-align:center}
 .small{font-size:.8rem;color:var(--muted);margin-top:8px}
 .ok .next{background:var(--cream);border-left:5px solid var(--gold);border-radius:10px;padding:12px 14px;text-align:left;font-size:.88rem;margin-top:18px}
 .ok .next b{color:var(--wine)}
 .done .form{display:none}.done .ok{display:block}
 section.what{padding:60px 0}
+.toolkit{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:26px 0 6px}.toolkit div{background:var(--wine);border:2px solid var(--gold);border-radius:12px;padding:14px}.toolkit b{color:var(--gold-2);font-size:.72rem;letter-spacing:.14em}.toolkit p{color:#fff;font-weight:700;margin-top:4px;font-size:.95rem}
+@media(max-width:640px){.toolkit{grid-template-columns:1fr}}
 .kicker{font-size:.75rem;font-weight:700;letter-spacing:.22em;color:var(--wine-2);text-transform:uppercase}
 .what h3{font-size:clamp(1.4rem,3vw,2rem);margin-top:8px;color:var(--ink);line-height:1.2}
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:26px}
@@ -109,13 +112,13 @@ footer a{color:var(--gold-2);text-decoration:none}
         <div class="free" aria-label="Free">FREE</div>
         <div class="ba">BUSINESS<br>ANALYSTS</div>
         <h1>Get the EvolvIQ™ Automation Opportunity Scorecard</h1>
-        <div class="chip">EXCEL WORKBOOK · WORKED EXAMPLE</div>
+        <div class="chip">EXCEL WORKBOOK + 2 FREE GUIDES</div>
         <p class="lead lead-top">Every organization wants to automate. Few know which process to automate first. Score one automation candidate in under 30 minutes and walk your stakeholders through a clear verdict.</p>
       </div>
       <div class="card" id="card">
         <div class="form">
           <h2>Email me the scorecard</h2>
-          <p class="sub">Enter your email and it arrives in your inbox in a minute.</p>
+          <p class="sub">Enter your email to download the scorecard and both free guides. A copy arrives in your inbox in a minute.</p>
           <form id="scForm" novalidate>
             <label for="scEmail" class="sr">Email</label>
             <input id="scEmail" type="email" autocomplete="email" placeholder="Your email address" required>
@@ -127,11 +130,15 @@ footer a{color:var(--gold-2);text-decoration:none}
         </div>
         <div class="ok" aria-live="polite">
           <div class="tick">✓</div>
-          <h2>Your scorecard is ready</h2>
-          <p>Download it now. A copy is also on its way to your inbox.</p>
+          <h2>Your free toolkit is ready</h2>
+          <p>Download all three now. A copy is also on its way to your inbox.</p>
           <a class="dl" id="dlBtn" href="assets/downloads/EvolvIQ_Automation_Opportunity_Scorecard_Practitioner_Edition.xlsx" download>⬇ Download the scorecard</a>
           <p class="small">Excel workbook · 1.2 MB</p>
-          <div class="next"><b>Next step for business analysts:</b> the full EvolvIQ™ Process Automation Qualification Workbook applies all 8 qualification gates and builds a 4-page report for leadership.</div>
+          <a class="dl dl2" href="assets/downloads/EvolvIQ_Automation_Opportunity_Scorecard_Practitioner_Guide.pdf" target="_blank" rel="noopener">⬇ Free guide: Scorecard Practitioner Guide</a>
+          <p class="small">PDF · 3 MB · how to run each gate and explain the result</p>
+          <a class="dl dl2" href="assets/downloads/EvolvIQ_Flagship_Guide_Process_Automation_Implementation.pdf" target="_blank" rel="noopener">⬇ Free guide: Process Automation Implementation</a>
+          <p class="small">PDF · 4.7 MB · the path from a qualified process to a working automation</p>
+          <div class="next"><b>Next step for business analysts:</b> the full EvolvIQ™ Process Automation Qualification Workbook applies all 8 qualification gates and builds a 4-page report for leadership. <a href="https://evolviqautomation.gumroad.com/l/qualification-workbook/ARMOR20?utm_source=website&amp;utm_medium=free_page" target="_blank" rel="noopener" style="color:var(--wine);font-weight:800">Get the workbook · $59 with ARMOR20 →</a></div>
         </div></div>
       </div>
       <p class="lead lead-bottom">Every organization wants to automate. Few know which process to automate first. Score one automation candidate in under 30 minutes and walk your stakeholders through a clear verdict.</p>
@@ -143,12 +150,14 @@ footer a{color:var(--gold-2);text-decoration:none}
   <div class="wrap">
     <p class="kicker">What you get</p>
     <h3>A defensible answer to "which process should we automate first?"</h3>
+    <p style="margin-top:8px;font-weight:600">Three free resources, one email: the scorecard plus two guides.</p>
     <div class="steps">
       <div class="step"><b>01</b><p>Score one automation candidate in under 30 minutes</p></div>
       <div class="step"><b>02</b><p>Five qualification gates first. Any fail stops the process</p></div>
       <div class="step"><b>03</b><p>Effort and value scored on weighted drivers you choose</p></div>
       <div class="step"><b>04</b><p>A quadrant verdict and payback you can explain line by line</p></div>
     </div>
+    <div class="toolkit"><div><b>Excel</b><p>EvolvIQ™ Automation Opportunity Scorecard</p></div><div><b>PDF</b><p>Scorecard Practitioner Guide</p></div><div><b>PDF</b><p>Flagship Guide: Process Automation Implementation</p></div></div>
     <div class="gates"><span>Process Stability</span><span>Input &amp; Data Readiness</span><span>Application &amp; System Readiness</span><span>Rule &amp; Decision Maturity</span><span>Exception &amp; Human-Judgment Readiness</span></div>
   </div>
 </section>
