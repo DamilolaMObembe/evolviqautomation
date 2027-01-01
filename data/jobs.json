@@ -1,13 +1,33 @@
 {
- "updated": "2026-12-31T17:55:26Z",
+ "updated": "2027-01-01T18:15:18Z",
  "jobs": [
+  {
+   "title": "Principal Business Process Analyst",
+   "company": "General Dynamics Information Technology",
+   "location": "United States",
+   "country": "Remote",
+   "date": "2027-01-01T11:17:12Z",
+   "url": "https://himalayas.app/companies/general-dynamics-information-technology/jobs/principal-business-process-analyst?utm_source=api",
+   "role": "AI",
+   "source": "Himalayas"
+  },
+  {
+   "title": "Business Analyst - AI",
+   "company": "Maintain Technology Consulting",
+   "location": "Philippines",
+   "country": "Remote",
+   "date": "2026-12-31T19:35:15Z",
+   "url": "https://himalayas.app/companies/maintain-technology-consulting/jobs/business-analyst-ai?utm_source=api",
+   "role": "AI",
+   "source": "Himalayas"
+  },
   {
    "title": "Business Systems & AI Analyst",
    "company": "Full Stack Supply Co",
-   "location": "Chamonix, France",
+   "location": "Lausanne, Switzerland",
    "country": "Europe",
-   "date": "2026-12-31T14:20:11Z",
-   "url": "https://www.arbeitnow.fr/jobs/companies/full-stack-supply-co/business-systems-ai-analyst-chamonix-465554",
+   "date": "2026-12-31T18:20:13Z",
+   "url": "https://www.arbeitnow.ch/jobs/companies/full-stack-supply-co/business-systems-ai-analyst-lausanne-131973",
    "role": "AI",
    "source": "Arbeitnow"
   },
@@ -28,36 +48,6 @@
    "country": "Remote",
    "date": "2026-12-29T19:34:37Z",
    "url": "https://himalayas.app/companies/decisionpoint-corporation/jobs/mission-data-ai-business-analyst?utm_source=api",
-   "role": "AI",
-   "source": "Himalayas"
-  },
-  {
-   "title": "Senior Business Analyst - Freelance",
-   "company": "Lingaro",
-   "location": "Poland",
-   "country": "Remote",
-   "date": "2026-12-28T15:27:24Z",
-   "url": "https://jobicy.com/jobs/172501-senior-business-analyst-freelance",
-   "role": "AI",
-   "source": "Jobicy"
-  },
-  {
-   "title": "Business Analyst",
-   "company": "webAI",
-   "location": "USA",
-   "country": "Remote",
-   "date": "2026-12-28T13:17:47Z",
-   "url": "https://jobicy.com/jobs/172482-business-analyst-5",
-   "role": "AI",
-   "source": "Jobicy"
-  },
-  {
-   "title": "HR Process Analyst",
-   "company": "Zillow",
-   "location": "United States",
-   "country": "Remote",
-   "date": "2026-12-23T10:59:12Z",
-   "url": "https://himalayas.app/companies/zillow/jobs/hr-process-analyst?utm_source=api",
    "role": "AI",
    "source": "Himalayas"
   },
